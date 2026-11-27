@@ -10,6 +10,7 @@ summary: Elixir Zarr implementation for compressed, chunked N-dimensional arrays
 bullets:
 - 'Implemented Zarr in Elixir: compressed, chunked, N-dimensional arrays suited to parallel and large-array
   workloads.'
+- Built the Google Cloud Storage backend: Goth service-account auth and Req against the GCS JSON API, with mock tests and fake-gcs-server integration tests.
 domain:
 - AI
 skills:

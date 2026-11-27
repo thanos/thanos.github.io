@@ -11,6 +11,7 @@ summary: Rust OpenAI-compatible loopback gateway — auth, policy, allowlisted p
 bullets:
 - Designed Darial as an authorized LLM gateway, not a general proxy — destinations come only from admin
   allowlists.
+- Direct provider adapters for OpenAI, Anthropic, and Gemini, with streaming (SSE), tool transport, and deterministic DLP.
 - Direct TLS mode plus a content-blind relay so the forwarder cannot read prompts.
 domain:
 - AI
