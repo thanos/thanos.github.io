@@ -1,7 +1,7 @@
 ---
 title: "Where do the jobs live?"
 description: "What Postgres and Mnesia each give a job queue, and what each one charges for it."
-date: 2026-11-27
+date: 2026-11-29
 tags:
   - Kathikon
   - Elixir
@@ -10,7 +10,7 @@ tags:
   - job queues
   - Postgres
   - Mnesia
-draft: true
+draft: false
 authors:
   - Thanos Vassilakis
 series: kathikon
