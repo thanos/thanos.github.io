@@ -1,0 +1,39 @@
+id: oss-strategos
+kind: oss
+title: Strategos — AI development control plane (Rust CLI)
+responsible:
+- built
+when:
+  start: 2026
+  end: null
+summary: Rust CLI control plane that routes AI coding tasks across Claude, Ollama, and OpenCode with budget governance.
+bullets:
+- Built Strategos, a Rust command-line control plane that routes AI coding tasks across Claude, Ollama, and OpenCode backends, with budget governance, usage tracking, a task queue, dependencies, and webhooks.
+- Wrote the direct Anthropic adapter (Messages API) with capability reporting, usage reporting, and SQLite-backed storage; covered by adapter, routing, budget, and orchestrator tests.
+domain:
+- AI
+skills:
+- Rust
+signals:
+  domains:
+  - AI
+  skills:
+  - rust
+  - llm
+  - agents
+  - architecture
+  seniority: hands-on
+  impact:
+  - platform
+  - cost
+proof:
+  metrics: []
+  links:
+  - label: github
+    url: https://github.com/SinAnima/strategos
+  source: github
+provenance:
+  type: github
+  refs: []
+  last_verified: '2026-11-27'
+visibility: public
