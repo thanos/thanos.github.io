@@ -5,12 +5,14 @@ responsible:
 - built
 when:
   start: 1996
-  end: 1998
-summary: Early Python web/application framework (Rails/Django precursor); used at EP, NASA, SIAC, JPMorgan;
-  Debian packaging.
+  end: 2017
+summary: Early Python web/application framework; Debian packaging; used at NASA, NYSE/SIAC, JPMorgan, Goldman Sachs;
+  retired when Django reached 2.x.
 bullets:
-- Built PSO as a simple, fast Python application server framework in the mid-1990s.
-- Adopted across public-sector and finance shops; shipped in Debian.
+- Built PSO as a simple, fast Python application server framework in the mid-1990s (a Rails/Django-era precursor
+  in spirit, simpler and faster for the workloads of the time).
+- Shipped in Debian; adopted at NASA, NYSE/SIAC, JPMorgan, and Goldman Sachs (among other shops).
+- Stopped maintaining PSO when Django reached version 2.
 domain: []
 skills:
 - Python
@@ -29,5 +31,8 @@ provenance:
   type: other
   refs:
   - path: content/material/thanos-vassilakis-resume.md
-  last_verified: '2026-11-16'
+  - path: content/resume/old_resumes/resume-incomplete.txt
+  - path: content/resume/old_resumes/resume-2025.txt
+  note: Goldman Sachs and Django-2 retirement stated by Thanos 2026-12-03; older corpus had NASA/SIAC/JPMorgan + Debian and "stopped when Django and TurboGears took off".
+  last_verified: '2026-12-03'
 visibility: public

@@ -12,8 +12,9 @@ when:
 summary: Commissioned internet casino; rewrote ~40k LOC C++ to ~4k LOC Python; early cyber-currency (WebCheck)
   with Marita Bank.
 bullets:
-- Built Caesars internet casino — early online session/security challenges.
-- Rewrote C++ codebase to Python over a weekend (~40k → ~4k LOC).
+- Built Caesars internet casino (1995) — early online session and security challenges; the project that made
+  him a Python evangelist.
+- Rewrote the C++ codebase to Python over a weekend (~40k → ~4k LOC).
 - Worked with Marita Bank on WebCheck early cyber currency for online payments.
 domain:
 - gaming

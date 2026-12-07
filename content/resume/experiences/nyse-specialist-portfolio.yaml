@@ -9,11 +9,13 @@ responsible:
 when:
   start: 1997
   end: 2004
-summary: Swing Specialist Portfolio client with trade-detail mining and manual trades.
+summary: Early production Python trading system for NYSE specialists — Python server feed plus Swing client.
 bullets:
-- Designed/developed Python server feed, Java data model, GUI parts, Swing optimizations and printing;
-  Web Start-ready plug-in.
+- Designed and developed the entire Python server feed for Specialist Portfolio, plus the Java data model,
+  GUI parts, Swing optimizations, and printing; Web Start-ready plug-in.
 - Added trade details for mining principal trades plus editing and manual trade entry.
+- Part of NYSE's early production Python trading and regulatory services (Specialist Portfolio, market share,
+  stock information, member-firm regulatory feeds).
 domain:
 - finance
 - trading

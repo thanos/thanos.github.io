@@ -29,12 +29,13 @@ proof:
   metrics: []
   links:
   - label: github
-    url: https://github.com/thanos/gnosis
+    url: https://github.com/SinAnima/gnosis
   - label: crates.io
     url: https://crates.io/crates/gnosis
   source: github
 provenance:
   type: github
   refs: []
-  last_verified: '2026-11-16'
+  last_verified: '2026-12-07'
+  note: Canonical GitHub org is SinAnima/gnosis (corrected from thanos/gnosis).
 visibility: public

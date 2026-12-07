@@ -9,8 +9,10 @@ responsible:
 when:
   start: 2007
   end: 2007
-summary: Umbrella for Athena energy trade-feed work — see granular child atoms.
+summary: Umbrella for Athena energy trade-feed work under Kirat Singh's Athena ecosystem — see child atoms.
 bullets:
+- 'Worked on JPMorgan Athena (Python analytical platform) with Kirat Singh''s Athena organization — energy
+  trade feeds, FIX gateways, profiler.'
 - 'See child atoms: jpm-trade-feed-framework, jpm-cme-fix, jpm-ice-fix, jpm-recon-framework, jpm-athena-profiler,
   jpm-energy-alerting.'
 domain:

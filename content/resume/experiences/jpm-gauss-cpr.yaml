@@ -9,9 +9,10 @@ responsible:
 when:
   start: 2010
   end: 2011
-summary: Network and computation performance improvements to counterparty risk system (GAUSS).
+summary: Network and computation performance improvements to GAUSS counterparty-risk (Python/C++).
 bullets:
-- Contractor work on network and computation performance improvements to counterparty risk system (GAUSS).
+- Contractor work on network and computation performance improvements to JPMorgan's GAUSS counterparty-risk
+  system (Python and C++), 2010–2011.
 domain:
 - finance
 skills:

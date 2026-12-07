@@ -6,8 +6,8 @@ responsible:
 when:
   start: 2026
   end: null
-summary: Private platform — turn a connection + query + ordering contract into a resumable, parallel stream
-  without changing producers.
+summary: Durable consumer groups on existing databases — turn a connection + query + ordering contract into
+  a resumable, parallel stream without changing producers.
 bullets:
 - Built Diavasi as at-least-once consumer groups with a logical checkpoint, separate HTTP/CLI control
   plane, and TLS gRPC data plane.
@@ -34,10 +34,12 @@ signals:
   - scale
 proof:
   metrics: []
-  links: []
+  links:
+  - label: github
+    url: https://github.com/diavasis/diavasi
   source: github
 provenance:
   type: github
   refs: []
-  last_verified: '2026-11-16'
+  last_verified: '2026-12-07'
 visibility: public
