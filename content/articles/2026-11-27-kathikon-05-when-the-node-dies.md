@@ -1,7 +1,7 @@
 ---
 title: "When the node dies"
 description: "A job on a dead node still says running. How rescue works, and what Kathikon does not have yet."
-date: 2026-11-27
+date: 2026-12-07
 tags:
   - Kathikon
   - Elixir
