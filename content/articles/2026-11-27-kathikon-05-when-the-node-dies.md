@@ -10,7 +10,7 @@ tags:
   - job queues
   - failure handling
   - OTP
-draft: true
+draft: false
 authors:
   - Thanos Vassilakis
 series: kathikon
