@@ -11,9 +11,11 @@ responsible:
 when:
   start: 2023
   end: 2024
-summary: Designed, built, and owned the bank’s T+1 infrastructure including 15c6-2.
+summary: Designed, built, and owned the bank’s T+1 infrastructure including 15c6-2; Kathikon used to
+  process and enrich ~300M trade records a day.
 bullets:
 - Designed, built, and owned T+1 transaction processing and post-trade services (2024).
+- Used Kathikon on T+1 to process and enrich ~300M trade records a day.
 - Contributed to core T+1 including Rule 15c6-2; STS/SDI/FaaS/test automation cut delivery from months
   to weeks.
 domain:
@@ -28,11 +30,16 @@ signals:
   - python
   - elixir
   - architecture
+  - pipelines
+  - job-queue
   seniority: hybrid
   impact:
   - platform
+  - scale
 proof:
-  metrics: []
+  metrics:
+  - label: trade_records_per_day
+    value: 300000000
   links: []
   source: job
 provenance:
@@ -41,5 +48,10 @@ provenance:
   - path: content/resume/old_resumes/resume-incomplete.txt
   - path: content/resume/old_resumes/resume-2025.txt
   - path: content/resume/screenshots
-  last_verified: '2026-11-16'
+  - path: content/resume/experiences/oss-kathikon.yaml
+  last_verified: '2026-12-08'
+  note: >
+    Kathikon + ~300M trade records/day enrichment stated by Thanos 2026-12-08. Do not invent further
+    T+1 throughput metrics or service names.
 visibility: public
+

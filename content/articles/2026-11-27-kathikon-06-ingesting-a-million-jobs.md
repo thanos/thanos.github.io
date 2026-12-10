@@ -1,7 +1,7 @@
 ---
 title: "Ingesting a million jobs"
 description: "Why a loop of single inserts stops working at a million jobs, and what bulk insertion changes."
-date: 2026-11-27
+date: 2026-12-07
 tags:
   - Kathikon
   - Elixir
@@ -10,7 +10,7 @@ tags:
   - job queues
   - bulk insert
   - performance
-draft: true
+draft: false
 authors:
   - Thanos Vassilakis
 series: kathikon

@@ -16,7 +16,6 @@ bullets:
 - 'Major upgrade: multi-stop routing, points of interest, and Canada (Java, C++, J2ME, Python).'
 domain:
 - telecom
-- gaming
 skills:
 - Java
 - C++
@@ -24,12 +23,13 @@ skills:
 signals:
   domains:
   - telecom
-  - gaming
   skills:
   - java
   - c++
   - python
   - architecture
+  - mapping
+  - routing
   seniority: hybrid
   impact:
   - platform
@@ -45,5 +45,6 @@ provenance:
   - path: content/resume/old_resumes/resume-incomplete.txt
   - path: content/resume/old_resumes/resume-2025.txt
   - path: content/resume/screenshots
-  last_verified: '2026-11-16'
+  last_verified: '2026-12-07'
+  note: Mapping/routing signals added for Waymo Mapping applications. Consumer MapQuest Mobile — not HD/AV map pipelines.
 visibility: public

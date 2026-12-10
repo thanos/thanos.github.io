@@ -6,28 +6,35 @@ responsible:
 when:
   start: 2026
   end: null
-summary: Elixir/OTP job platform on Mnesia — retries, cron, uniqueness, rate limits, batches, LiveDashboard
-  — no Postgres, Redis, or broker.
+summary: Elixir/OTP job platform on Mnesia — built for high-volume image/media pipelines and used on
+  RBC T+1 trade processing/enrichment; retries, cron, uniqueness, rate limits, batches, LiveDashboard.
 bullets:
-- Built Kathikon as durable job obligations with a formal state machine, dead-letter rerun, and scheduler
-  adapters.
+- Built Kathikon to process hundreds of thousands of images via durable job obligations (formal state
+  machine, dead-letter rerun, scheduler adapters) for media/image worker queues.
+- Used on RBC’s T+1 project to process and enrich ~300M trade records a day.
 - Shipped ops CLI, Erlang-distribution RPC, and a Phoenix LiveDashboard page (pause, retry, search).
-domain: []
+domain:
+- finance
 skills:
 - Elixir
 signals:
-  domains: []
+  domains:
+  - finance
   skills:
   - elixir
   - otp
   - mnesia
   - job-queue
   - architecture
+  - pipelines
   seniority: hands-on
   impact:
   - platform
+  - scale
 proof:
-  metrics: []
+  metrics:
+  - label: trade_records_per_day
+    value: 300000000
   links:
   - label: github
     url: https://github.com/AnimaLogica/kathikon
@@ -36,6 +43,13 @@ proof:
   source: github
 provenance:
   type: github
-  refs: []
-  last_verified: '2026-11-16'
+  refs:
+  - path: content/articles/2026-11-27-kathikon-09-running-it-and-when-not-to.md
+  - path: content/resume/experiences/rbc-t1-infrastructure.yaml
+  last_verified: '2026-12-08'
+  note: >
+    Thanos 2026-12-08 (Brickyard): (1) reason for building Kathikon was to process hundreds of thousands
+    of images; (2) Kathikon was used on the T+1 project processing and enriching ~300M trade records a day.
+    T+1 tenure atoms are 2023–2024; public Kathikon package dating is 2026 — do not invent that the Hex
+    package was the bank binary, or a 500k images/day metric. Do not invent named T+1 service IDs.
 visibility: public
