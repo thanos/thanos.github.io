@@ -1,7 +1,7 @@
 ---
 title: "Uniqueness is a concurrency problem"
 description: "Locks, constraints and fingerprints: how Kathikon's uniqueness differs from Oban's, and why it matters."
-date: 2026-11-27
+date: 2026-12-21
 tags:
   - Kathikon
   - Elixir
@@ -10,7 +10,7 @@ tags:
   - job queues
   - uniqueness
   - concurrency
-draft: true
+draft: false
 authors:
   - Thanos Vassilakis
 series: kathikon
