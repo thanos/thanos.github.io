@@ -17,3 +17,4 @@ content/resume/specs/**
 .env.example
 content/.DS_Store
 roughs/
+/baoulo/

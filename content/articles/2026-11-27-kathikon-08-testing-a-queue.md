@@ -1,7 +1,7 @@
 ---
 title: "Testing a queue: the bugs CI found"
 description: "A queue claims jobs while your test is still inspecting them. The bugs that followed, from CI."
-date: 2026-11-27
+date: 2026-12-22
 tags:
   - Kathikon
   - Elixir
@@ -10,7 +10,7 @@ tags:
   - job queues
   - testing
   - CI
-draft: true
+draft: false
 authors:
   - Thanos Vassilakis
 series: kathikon
