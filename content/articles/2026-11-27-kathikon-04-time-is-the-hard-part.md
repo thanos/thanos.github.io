@@ -1,7 +1,7 @@
 ---
 title: "Time is the hard part"
 description: "Deferred jobs, recurring schedules and retry clocks are three different problems, and cron covers only one."
-date: 2026-11-27
+date: 2026-12-01
 tags:
   - Kathikon
   - Elixir

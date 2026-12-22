@@ -1,7 +1,7 @@
 ---
 title: "Claiming work without running it twice"
 description: "How Kathikon claims a job on Mnesia so one worker takes it, what that costs, and how it differs from Oban."
-date: 2026-11-27
+date: 2026-11-30
 tags:
   - Kathikon
   - Elixir
