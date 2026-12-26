@@ -1,14 +1,14 @@
 ---
 title: "A sortie is not an agent"
 description: "An agent definition, a run, an operational identity and a credential are four different objects. Collapsing them is how kill-the-process gets mistaken for revoke-the-authority."
-date: 2026-12-21
+date: 2026-12-26
 tags:
   - agents
   - identity
   - commissioning
   - authorization
   - Statecharts
-draft: true
+draft: false
 authors:
   - Thanos Vassilakis
 series: taxiarch

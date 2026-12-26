@@ -1,7 +1,7 @@
 ---
 title: "Running it, and when not to"
 description: "What happens at 03:00 when the container restarts, and whether you should use Kathikon at all."
-date: 2026-11-27
+date: 2026-12-26
 tags:
   - Kathikon
   - Elixir
@@ -10,7 +10,7 @@ tags:
   - job queues
   - operations
   - Oban
-draft: true
+draft: false
 authors:
   - Thanos Vassilakis
 series: kathikon
