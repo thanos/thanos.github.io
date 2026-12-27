@@ -1,7 +1,7 @@
 ---
 title: "Permission is an intersection"
 description: "A child cannot acquire authority the parent does not have. Parent reductions constrain descendants. Expansions do not travel downhill by themselves. That asymmetry is the whole trick."
-date: 2026-12-21
+date: 2026-12-28
 tags:
   - agents
   - authorization
@@ -9,7 +9,7 @@ tags:
   - clearance
   - capabilities
   - SecPAL
-draft: true
+draft: false
 authors:
   - Thanos Vassilakis
 series: taxiarch
