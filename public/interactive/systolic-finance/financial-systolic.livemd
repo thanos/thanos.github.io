@@ -1,0 +1,171 @@
+# Systolic financial computation
+
+A companion to *Beyond Matrix Multiplication*, by Thanos Vassilakis.
+All books, instruments and events are fictional. This notebook runs a real
+`ex_systolic` clocked array; it is not a production accounting system.
+Requires Elixir 1.18 or later and internet access for the first dependency install.
+Values are integer US cents; quantities are signed whole shares.
+
+```elixir
+Mix.install([{:ex_systolic, "== 0.3.0"}, {:jason, "== 1.4.4"}])
+```
+
+## 1. Keep state local
+
+The position PE holds quantity, current mark and trade cash. Its opening cash is
+zero: this is a change-since-opening model, not lifetime investment profit.
+The adjacent P&L PE accumulates changes in marked value plus trade cash.
+A trade uses its execution price for cash and the current market mark for valuation.
+Unknown events fail explicitly. Event order is part of the input contract.
+
+```elixir
+defmodule Article.FinancialPE do
+  @behaviour ExSystolic.PE
+  alias ExSystolic.PE
+
+  @impl true
+  def init(opts) do
+    case Keyword.fetch!(opts, :role) do
+      :position ->
+        %{role: :position, quantity: Keyword.fetch!(opts, :quantity),
+          mark: Keyword.fetch!(opts, :mark), cash: 0}
+      :pnl -> %{role: :pnl, total: 0}
+    end
+  end
+
+  def value(s), do: s.quantity * s.mark + s.cash
+
+  @impl true
+  def step(%{role: :position} = s, inputs, _tick, _context) do
+    event = PE.value(Map.get(inputs, :west), nil)
+    next = case event do
+      nil -> s
+      {:mark, mark} when is_integer(mark) and mark >= 0 -> %{s | mark: mark}
+      {:trade, qty, price} when is_integer(qty) and is_integer(price) and price >= 0 ->
+        %{s | quantity: s.quantity + qty, cash: s.cash - qty * price}
+      other -> raise ArgumentError, "Unsupported financial event: #{inspect(other)}"
+    end
+    outputs = if is_nil(event), do: %{}, else: %{east: {:delta, value(next) - value(s)}}
+    {next, outputs}
+  end
+
+  def step(%{role: :pnl} = s, inputs, _tick, _context) do
+    delta = case PE.value(Map.get(inputs, :west), nil) do
+      nil -> 0
+      {:delta, n} when is_integer(n) -> n
+      other -> raise ArgumentError, "Unsupported P&L input: #{inspect(other)}"
+    end
+    next = %{s | total: s.total + delta}
+    {next, %{result: next.total}}
+  end
+end
+```
+
+## 2. Three lanes, two stages
+
+The first mark is $201, Alpha then buys 100 shares at $201.50, and the final
+mark is $202. Empty slots in the other lanes keep event timing aligned.
+Outputs written during tick 0 reach the next PE during tick 1. These are
+logical ticks, not wall-clock milliseconds. Six ticks include two idle ticks.
+
+```elixir
+alias ExSystolic.{Array, Clock}
+books = [{"Alpha", 10_000}, {"Beta", -5_000}, {"Gamma", 20_000}]
+configs = books |> Enum.with_index() |> Enum.flat_map(fn {{_name, qty}, row} ->
+  [{{row, 0}, [role: :position, quantity: qty, mark: 20_000]},
+   {{row, 1}, [role: :pnl]}]
+end) |> Map.new()
+streams = [
+  {{0, 0}, [{:mark, 20_100}, {:trade, 100, 20_150}, {:mark, 20_200}]},
+  {{1, 0}, [{:mark, 20_100}, :empty, {:mark, 20_200}]},
+  {{2, 0}, [{:mark, 20_100}, :empty, {:mark, 20_200}]}
+]
+array = Array.new(rows: 3, cols: 2)
+  |> Array.fill(Article.FinancialPE, configs)
+  |> Array.connect(:west_to_east)
+  |> Array.input(:west, streams)
+  |> Array.trace(true)
+result = Clock.run(array, ticks: 6)
+```
+
+## 3. Check values and both execution backends
+
+The expected portfolio profit is $50,050. We compare all final PE states and
+normalized trace events, not execution time. This tiny workload is no benchmark.
+
+```elixir
+position = fn run, row -> elem(Map.fetch!(run.pes, {row, 0}), 1) end
+pnl = fn run, row -> elem(Map.fetch!(run.pes, {row, 1}), 1).total end
+expected = [{10_100, 2_005_000}, {-5_000, -1_000_000}, {20_000, 4_000_000}]
+Enum.with_index(expected) |> Enum.each(fn {{qty, profit}, row} ->
+  true = position.(result, row).quantity == qty
+  true = pnl.(result, row) == profit
+  opening = Enum.at(books, row) |> elem(1) |> Kernel.*(20_000)
+  true = Article.FinancialPE.value(position.(result, row)) - opening == profit
+end)
+true = Enum.sum(for row <- 0..2, do: pnl.(result, row)) == 5_005_000
+parallel = Clock.run(array, ticks: 6, backend: :partitioned, tile_rows: 1, tile_cols: 2)
+true = result.pes == parallel.pes
+ordered = fn run -> Enum.sort_by(run.trace.events, &{&1.tick, &1.coord}) end
+true = ordered.(result) == ordered.(parallel)
+# No downstream PE can consume the first mark delta in tick 0.
+first_pnl = Enum.find(result.trace.events, &(&1.tick == 0 and &1.coord == {0, 1}))
+true = first_pnl.state_after.total == 0
+IO.puts("PASS: positions, cash/value reconciliation, $50,050 P&L, tick latency and backend equivalence")
+for {{name, _}, row} <- Enum.with_index(books) do
+  IO.inspect(%{book: name, state: position.(result, row), pnl_cents: pnl.(result, row)})
+end
+```
+
+## 4. Export actual runtime evidence
+
+This JSON is produced from the library's recorded PE events. Each frame contains
+all six state transitions, inputs and outputs. Frames describe state **after**
+the labelled zero-based tick. The article embeds a verified run and can load a
+fresh export using its file chooser. The browser does not execute Elixir.
+A file's origin label is metadata, not cryptographic proof of provenance.
+
+```elixir
+defmodule Article.Export do
+  def json_value(v) when is_tuple(v), do: v |> Tuple.to_list() |> Enum.map(&json_value/1)
+  def json_value(v) when is_list(v), do: Enum.map(v, &json_value/1)
+  def json_value(v) when is_map(v) do
+    Map.new(v, fn {k, value} -> {to_string(k), json_value(value)} end)
+  end
+  def json_value(v) when is_atom(v), do: Atom.to_string(v)
+  def json_value(v), do: v
+end
+frames = result.trace.events |> Enum.group_by(& &1.tick) |> Enum.sort_by(&elem(&1, 0))
+  |> Enum.map(fn {tick, events} ->
+    %{tick: tick, cells: events |> Enum.sort_by(& &1.coord) |> Enum.map(fn e ->
+      %{coord: Tuple.to_list(e.coord), before: Article.Export.json_value(e.state_before),
+        after: Article.Export.json_value(e.state_after),
+        inputs: Article.Export.json_value(e.inputs), outputs: Article.Export.json_value(e.outputs)}
+    end)}
+  end)
+trace = %{schema: "financial-systolic/v1", origin: "ex_systolic", version: "0.3.0",
+  backend: "interpreted", currency: "USD", money_unit: "cents",
+  scenario: "fictional-three-books", frames: frames}
+path = Path.expand("financial-trace.json")
+File.write!(path, Jason.encode!(trace, pretty: true))
+IO.puts("Actual runtime trace written to #{path}")
+```
+
+## 5. Experiments and production boundaries
+
+Change a trade price and predict its immediate marked P&L. Add an idle slot and
+observe latency. Reverse two ordered events and inspect the intermediate states.
+Keep the expected-result assertions synchronized with intentional scenario changes.
+
+This teaching array does not implement persistence, duplicate suppression,
+late-event corrections, fee or financing accruals, multiple currencies, FIFO
+lots, or atomic publication of an option lifecycle bundle. Those require explicit
+domain and recovery protocols outside these two PEs. An epoch label or a clock
+tick alone does not make several economic effects transactional.
+
+Version 0.3.0 also offers an incremental graph API; this notebook intentionally
+uses the clocked Array/Clock interface to make systolic propagation visible.
+
+References: [published package](https://hex.pm/packages/ex_systolic/0.3.0),
+[source](https://github.com/AnimaLogica/ex_systolic),
+[Livebook](https://livebook.dev/).

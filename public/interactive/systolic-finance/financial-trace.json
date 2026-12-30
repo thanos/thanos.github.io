@@ -1,0 +1,875 @@
+{
+  "version": "0.3.0",
+  "origin": "ex_systolic",
+  "currency": "USD",
+  "backend": "interpreted",
+  "frames": [
+    {
+      "tick": 0,
+      "cells": [
+        {
+          "after": {
+            "cash": 0,
+            "mark": 20100,
+            "quantity": 10000,
+            "role": "position"
+          },
+          "inputs": {
+            "west": [
+              "mark",
+              20100
+            ]
+          },
+          "outputs": {
+            "east": [
+              "delta",
+              1000000
+            ]
+          },
+          "coord": [
+            0,
+            0
+          ],
+          "before": {
+            "cash": 0,
+            "mark": 20000,
+            "quantity": 10000,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": 0
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {
+            "result": 0
+          },
+          "coord": [
+            0,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": 0
+          }
+        },
+        {
+          "after": {
+            "cash": 0,
+            "mark": 20100,
+            "quantity": -5000,
+            "role": "position"
+          },
+          "inputs": {
+            "west": [
+              "mark",
+              20100
+            ]
+          },
+          "outputs": {
+            "east": [
+              "delta",
+              -500000
+            ]
+          },
+          "coord": [
+            1,
+            0
+          ],
+          "before": {
+            "cash": 0,
+            "mark": 20000,
+            "quantity": -5000,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": 0
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {
+            "result": 0
+          },
+          "coord": [
+            1,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": 0
+          }
+        },
+        {
+          "after": {
+            "cash": 0,
+            "mark": 20100,
+            "quantity": 20000,
+            "role": "position"
+          },
+          "inputs": {
+            "west": [
+              "mark",
+              20100
+            ]
+          },
+          "outputs": {
+            "east": [
+              "delta",
+              2000000
+            ]
+          },
+          "coord": [
+            2,
+            0
+          ],
+          "before": {
+            "cash": 0,
+            "mark": 20000,
+            "quantity": 20000,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": 0
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {
+            "result": 0
+          },
+          "coord": [
+            2,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": 0
+          }
+        }
+      ]
+    },
+    {
+      "tick": 1,
+      "cells": [
+        {
+          "after": {
+            "cash": -2015000,
+            "mark": 20100,
+            "quantity": 10100,
+            "role": "position"
+          },
+          "inputs": {
+            "west": [
+              "trade",
+              100,
+              20150
+            ]
+          },
+          "outputs": {
+            "east": [
+              "delta",
+              -5000
+            ]
+          },
+          "coord": [
+            0,
+            0
+          ],
+          "before": {
+            "cash": 0,
+            "mark": 20100,
+            "quantity": 10000,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": 1000000
+          },
+          "inputs": {
+            "west": [
+              "delta",
+              1000000
+            ]
+          },
+          "outputs": {
+            "result": 1000000
+          },
+          "coord": [
+            0,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": 0
+          }
+        },
+        {
+          "after": {
+            "cash": 0,
+            "mark": 20100,
+            "quantity": -5000,
+            "role": "position"
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {},
+          "coord": [
+            1,
+            0
+          ],
+          "before": {
+            "cash": 0,
+            "mark": 20100,
+            "quantity": -5000,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": -500000
+          },
+          "inputs": {
+            "west": [
+              "delta",
+              -500000
+            ]
+          },
+          "outputs": {
+            "result": -500000
+          },
+          "coord": [
+            1,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": 0
+          }
+        },
+        {
+          "after": {
+            "cash": 0,
+            "mark": 20100,
+            "quantity": 20000,
+            "role": "position"
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {},
+          "coord": [
+            2,
+            0
+          ],
+          "before": {
+            "cash": 0,
+            "mark": 20100,
+            "quantity": 20000,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": 2000000
+          },
+          "inputs": {
+            "west": [
+              "delta",
+              2000000
+            ]
+          },
+          "outputs": {
+            "result": 2000000
+          },
+          "coord": [
+            2,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": 0
+          }
+        }
+      ]
+    },
+    {
+      "tick": 2,
+      "cells": [
+        {
+          "after": {
+            "cash": -2015000,
+            "mark": 20200,
+            "quantity": 10100,
+            "role": "position"
+          },
+          "inputs": {
+            "west": [
+              "mark",
+              20200
+            ]
+          },
+          "outputs": {
+            "east": [
+              "delta",
+              1010000
+            ]
+          },
+          "coord": [
+            0,
+            0
+          ],
+          "before": {
+            "cash": -2015000,
+            "mark": 20100,
+            "quantity": 10100,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": 995000
+          },
+          "inputs": {
+            "west": [
+              "delta",
+              -5000
+            ]
+          },
+          "outputs": {
+            "result": 995000
+          },
+          "coord": [
+            0,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": 1000000
+          }
+        },
+        {
+          "after": {
+            "cash": 0,
+            "mark": 20200,
+            "quantity": -5000,
+            "role": "position"
+          },
+          "inputs": {
+            "west": [
+              "mark",
+              20200
+            ]
+          },
+          "outputs": {
+            "east": [
+              "delta",
+              -500000
+            ]
+          },
+          "coord": [
+            1,
+            0
+          ],
+          "before": {
+            "cash": 0,
+            "mark": 20100,
+            "quantity": -5000,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": -500000
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {
+            "result": -500000
+          },
+          "coord": [
+            1,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": -500000
+          }
+        },
+        {
+          "after": {
+            "cash": 0,
+            "mark": 20200,
+            "quantity": 20000,
+            "role": "position"
+          },
+          "inputs": {
+            "west": [
+              "mark",
+              20200
+            ]
+          },
+          "outputs": {
+            "east": [
+              "delta",
+              2000000
+            ]
+          },
+          "coord": [
+            2,
+            0
+          ],
+          "before": {
+            "cash": 0,
+            "mark": 20100,
+            "quantity": 20000,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": 2000000
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {
+            "result": 2000000
+          },
+          "coord": [
+            2,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": 2000000
+          }
+        }
+      ]
+    },
+    {
+      "tick": 3,
+      "cells": [
+        {
+          "after": {
+            "cash": -2015000,
+            "mark": 20200,
+            "quantity": 10100,
+            "role": "position"
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {},
+          "coord": [
+            0,
+            0
+          ],
+          "before": {
+            "cash": -2015000,
+            "mark": 20200,
+            "quantity": 10100,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": 2005000
+          },
+          "inputs": {
+            "west": [
+              "delta",
+              1010000
+            ]
+          },
+          "outputs": {
+            "result": 2005000
+          },
+          "coord": [
+            0,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": 995000
+          }
+        },
+        {
+          "after": {
+            "cash": 0,
+            "mark": 20200,
+            "quantity": -5000,
+            "role": "position"
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {},
+          "coord": [
+            1,
+            0
+          ],
+          "before": {
+            "cash": 0,
+            "mark": 20200,
+            "quantity": -5000,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": -1000000
+          },
+          "inputs": {
+            "west": [
+              "delta",
+              -500000
+            ]
+          },
+          "outputs": {
+            "result": -1000000
+          },
+          "coord": [
+            1,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": -500000
+          }
+        },
+        {
+          "after": {
+            "cash": 0,
+            "mark": 20200,
+            "quantity": 20000,
+            "role": "position"
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {},
+          "coord": [
+            2,
+            0
+          ],
+          "before": {
+            "cash": 0,
+            "mark": 20200,
+            "quantity": 20000,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": 4000000
+          },
+          "inputs": {
+            "west": [
+              "delta",
+              2000000
+            ]
+          },
+          "outputs": {
+            "result": 4000000
+          },
+          "coord": [
+            2,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": 2000000
+          }
+        }
+      ]
+    },
+    {
+      "tick": 4,
+      "cells": [
+        {
+          "after": {
+            "cash": -2015000,
+            "mark": 20200,
+            "quantity": 10100,
+            "role": "position"
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {},
+          "coord": [
+            0,
+            0
+          ],
+          "before": {
+            "cash": -2015000,
+            "mark": 20200,
+            "quantity": 10100,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": 2005000
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {
+            "result": 2005000
+          },
+          "coord": [
+            0,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": 2005000
+          }
+        },
+        {
+          "after": {
+            "cash": 0,
+            "mark": 20200,
+            "quantity": -5000,
+            "role": "position"
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {},
+          "coord": [
+            1,
+            0
+          ],
+          "before": {
+            "cash": 0,
+            "mark": 20200,
+            "quantity": -5000,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": -1000000
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {
+            "result": -1000000
+          },
+          "coord": [
+            1,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": -1000000
+          }
+        },
+        {
+          "after": {
+            "cash": 0,
+            "mark": 20200,
+            "quantity": 20000,
+            "role": "position"
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {},
+          "coord": [
+            2,
+            0
+          ],
+          "before": {
+            "cash": 0,
+            "mark": 20200,
+            "quantity": 20000,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": 4000000
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {
+            "result": 4000000
+          },
+          "coord": [
+            2,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": 4000000
+          }
+        }
+      ]
+    },
+    {
+      "tick": 5,
+      "cells": [
+        {
+          "after": {
+            "cash": -2015000,
+            "mark": 20200,
+            "quantity": 10100,
+            "role": "position"
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {},
+          "coord": [
+            0,
+            0
+          ],
+          "before": {
+            "cash": -2015000,
+            "mark": 20200,
+            "quantity": 10100,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": 2005000
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {
+            "result": 2005000
+          },
+          "coord": [
+            0,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": 2005000
+          }
+        },
+        {
+          "after": {
+            "cash": 0,
+            "mark": 20200,
+            "quantity": -5000,
+            "role": "position"
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {},
+          "coord": [
+            1,
+            0
+          ],
+          "before": {
+            "cash": 0,
+            "mark": 20200,
+            "quantity": -5000,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": -1000000
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {
+            "result": -1000000
+          },
+          "coord": [
+            1,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": -1000000
+          }
+        },
+        {
+          "after": {
+            "cash": 0,
+            "mark": 20200,
+            "quantity": 20000,
+            "role": "position"
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {},
+          "coord": [
+            2,
+            0
+          ],
+          "before": {
+            "cash": 0,
+            "mark": 20200,
+            "quantity": 20000,
+            "role": "position"
+          }
+        },
+        {
+          "after": {
+            "role": "pnl",
+            "total": 4000000
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "outputs": {
+            "result": 4000000
+          },
+          "coord": [
+            2,
+            1
+          ],
+          "before": {
+            "role": "pnl",
+            "total": 4000000
+          }
+        }
+      ]
+    }
+  ],
+  "schema": "financial-systolic/v1",
+  "money_unit": "cents",
+  "scenario": "fictional-three-books"
+}

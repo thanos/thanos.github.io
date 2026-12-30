@@ -1,0 +1,40 @@
+/* Scoped to this article's exhibits. The host site owns narrative and page styles. */
+.systolic-exhibit{margin:2rem 0;border:1px solid #cbd9e2;border-radius:12px;padding:20px;background:#fff;color:#172e42;line-height:1.6}
+.systolic-exhibit *{box-sizing:border-box}
+.systolic-exhibit .exhibit-head{display:flex;align-items:start;gap:12px;justify-content:space-between;margin-bottom:20px}
+.systolic-exhibit h3{margin:0;font:600 1.1rem/1.4 system-ui,sans-serif;color:#172e42}
+.systolic-exhibit .badge{font-size:.8rem;line-height:1.5;color:#456273;background:#edf3f6;padding:4px 8px;border-radius:4px;max-width:170px}
+.systolic-exhibit .inputs,.systolic-exhibit .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:.9rem}
+.systolic-exhibit .inputs{margin-bottom:14px}
+.systolic-exhibit label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.systolic-exhibit button,.systolic-exhibit select,.systolic-exhibit input{font:inherit}
+.systolic-exhibit button,.systolic-exhibit select{border:1px solid #b9c9d4;background:#fff;border-radius:6px;padding:.45rem .8rem;color:#172e42}
+.systolic-exhibit button{cursor:pointer;font-weight:600}
+.systolic-exhibit button:hover{background:#e5f4f2}
+.systolic-exhibit button:disabled{opacity:.45;cursor:default}
+.systolic-exhibit :focus-visible{outline:3px solid #bd5c21;outline-offset:3px}
+.systolic-exhibit input[type=number]{width:90px;padding:5px;border:1px solid #b9c9d4;border-radius:5px}
+.systolic-exhibit input[type=file]{max-width:240px;font-size:.85rem}
+.systolic-exhibit input[type=range]{accent-color:#087f8c;max-width:180px}
+.systolic-exhibit .inputs span{color:#536879;font-size:.85rem}
+.systolic-exhibit .controls{border-top:1px solid #dce4eb;padding-top:14px}
+.systolic-exhibit .controls button,.systolic-exhibit .controls select{font-size:.85rem}
+.systolic-exhibit output{font-variant-numeric:tabular-nums;color:#4b6170}
+.systolic-exhibit .drawing{overflow:auto}
+.systolic-exhibit .drawing svg{width:100%;min-width:580px;display:block;margin:10px 0 16px}
+.systolic-exhibit .svg-label{font-size:16px;fill:#173c50;font-family:system-ui,sans-serif;font-weight:600}
+.systolic-exhibit .svg-sub{font-size:14px;fill:#426071;font-family:system-ui,sans-serif}
+.systolic-exhibit .annotation{border-left:3px solid #22a58d;background:#f0f9f6;padding:12px 15px;font-size:.95rem;line-height:1.6;margin:18px 0 0;color:#172e42}
+.systolic-exhibit .details{margin-top:15px}
+.systolic-exhibit .details:empty{display:none}
+.systolic-exhibit .table-scroll{overflow:auto}
+.systolic-exhibit table{margin:0;width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+.systolic-exhibit th,.systolic-exhibit td{text-align:left;padding:9px 12px;border:0;border-bottom:1px solid #dce4eb}
+.systolic-exhibit th{background:#eef4f7;font-weight:600}
+.systolic-exhibit tbody tr:last-child td{border-bottom:0}
+.systolic-exhibit pre{max-height:400px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;padding:20px;background:#102e43;color:#deeff5;border-radius:8px;font-size:.88rem}
+.systolic-exhibit pre code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:inherit;background:transparent}
+.systolic-exhibit summary{cursor:pointer;font-size:.9rem}
+.systolic-exhibit #trace-error{color:#a0391f;font-weight:600;margin:0}
+@media(max-width:640px){.systolic-exhibit{padding:12px}.systolic-exhibit .exhibit-head{flex-wrap:wrap}.systolic-exhibit .badge{max-width:none}}
+@media print{.systolic-exhibit{break-inside:avoid}.systolic-exhibit .controls,.systolic-exhibit .inputs{display:none}.systolic-exhibit .drawing svg{min-width:0}.systolic-exhibit pre{background:#eee;color:#111}}
