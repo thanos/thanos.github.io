@@ -1,63 +1,59 @@
-# Systolic finance article integration
+# Scenario P&L article
 
-The article lives at `/articles/2026-12-30-beyond-matrix-multiplication/`.
-Its Markdown is in `content/articles/2026-12-30-beyond-matrix-multiplication.md`.
-The existing Astro collection and article layout provide the header, byline,
-navigation, tags, canonical URL, structured data and discovery in the homepage,
-article index, RSS and sitemap. Publication date is December 30, 2026.
+The published URL remains `/articles/2026-12-30-beyond-matrix-multiplication/`.
+The original publication date is retained. The revised title, description and tags
+now describe scenario P&L. Existing Astro layouts and deployment are unchanged.
 
-Eight SVG/JavaScript exhibits appear inline. Their CSS is scoped under
-`.systolic-exhibit`, so the site's narrative styles remain in charge.
-The article references `public/interactive/systolic-finance/exhibits.js` and
-`exhibits.css`; no framework, build dependency or deployment change is needed.
-Paths follow this site's configured root base (`/`). If the site moves to a
-subpath, update the article's asset URLs and standalone canonical link.
+## Single source and regeneration
 
-The companion Livebook, raw Markdown, actual trace and standalone HTML are
-served from the same public directory. The standalone HTML uses `noindex,follow`
-and points its canonical link to the native article to avoid competing editions.
-The native Markdown is the publishing source; the downloadable Markdown and
-standalone HTML are separately maintained snapshots.
+Edit `public/interactive/systolic-finance/article.md` for prose,
+`financial-systolic.livemd` for executable notebook code, and `exhibits.css`
+for scoped diagram styles. JavaScript source is
+`scripts/systolic-finance/exhibits.source.js`; standalone page styling is
+`scripts/systolic-finance/styles.css`.
 
-## Verify after applying
+After an intentional change to notebook inputs, run its cells, update fixed
+expected assertions, and replace `financial-trace.json` with the actual new export.
+The browser viewer accepts the notebook's two-book, three-instrument, six-scenario
+layout: five synthetic sample scenarios and one separately labelled stress.
 
-Run the existing production build:
+Regenerate every edition and embedded download with:
 
 ```sh
+python3 scripts/build-systolic-article.py
 npm run build
 ```
 
-The optional integration suite needs jsdom 26.1.0, used only for tests:
+The generator updates the native Markdown article, public `exhibits.js`, and
+`standalone.html`, all from the same narrative, notebook and recorded trace.
+Do not edit those generated files independently. Public asset URLs follow this
+site's root base (`/`). The standalone edition is noindex and canonically points
+back to the native article. No new runtime or build dependency is introduced.
+
+## Verification
 
 ```sh
 npm install --no-save --package-lock=false --ignore-scripts jsdom@26.1.0
 node scripts/test-systolic-article.cjs
 ```
 
-Seventeen checks cover the built article, eight exhibits, calculations, playback,
-trace validation/import, companion links and discovery in generated site outputs.
-It evaluates the delivered JavaScript in a DOM emulator; no remote script is fetched.
-It is not a visual browser or screen-reader check.
+The tests evaluate the delivered JS in a DOM emulator against the generated
+native article and check all eight exhibits, numeric results, packet independence,
+completion rules, playback, quantile separation, trace imports and site discovery.
+They do not control a browser. Public `VERIFY.md` describes the financial limits
+and actual Elixir execution. No measured speedup or calibrated VaR is claimed.
 
-The site was built in an isolated copy based on commit
-`5672de9e2050395e1f0fbe17467e18623f7cbb84`. Build succeeded with 371 pages.
-It emitted warnings about old Browserslist data and large Mermaid bundles;
-this article adds neither dependency. No application or deployment files were changed.
+The notebook computes 36 position valuations and compares every book result
+with independent full revaluation. Its interpreted and partitioned backend traces
+match. Scenario totals are −$3,620, $1,240, −$8,220, $2,070, −$50 and −$15,150.
 
-The notebook's cells were separately executed with published ex_systolic 0.3.0;
-final values and normalized traces matched between interpreted and partitioned
-backends. The browser simulation matched every exported before/after state.
-The article viewer labels recorded, simulated and user-imported data separately.
+## Execution semantics
 
-## Editing
+Each book is a row of three stationary equity positions. A fresh packet per
+scenario starts at zero subtotal and travels across the row. A host collector
+requires one complete result from each book with matching scenario and snapshot
+identity. The teaching collector is not a durable or exactly-once protocol.
 
-- Edit the native Markdown for published prose.
-- Edit `exhibits.js` for interactions and `exhibits.css` for exhibit-only presentation.
-- If notebook inputs change, run it again and replace `financial-trace.json`.
-  Also replace the `payload.trace` constant in `exhibits.js` and regenerate the
-  standalone download from its original package sources before publishing.
-- Keep the downloadable narrative and notebook consistent with intentional edits.
-- Never label a hand-edited or simulated trace as a verified runtime export.
-
-No existing source files are modified by this integration patch. Reverting its
-commit removes the article and companion assets without changing the site setup.
+This revision replaces the old live mark/trade/option exercise example throughout
+both editions, the notebook, actual trace and interactive exhibits. It preserves
+the published article path and companion download filenames.

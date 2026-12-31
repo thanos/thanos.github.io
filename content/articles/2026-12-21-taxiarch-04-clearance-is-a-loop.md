@@ -1,7 +1,7 @@
 ---
 title: "Clearance is a loop"
 description: "A grant issued at commissioning is already stale. Nested observe-orient-decide-act loops revise clearance from evidence, without letting risk scores waive an absolute invariant."
-date: 2026-12-21
+date: 2026-12-31
 tags:
   - agents
   - OODA
@@ -9,7 +9,7 @@ tags:
   - risk
   - fuzzy logic
   - Datalog
-draft: true
+draft: false
 authors:
   - Thanos Vassilakis
 series: taxiarch

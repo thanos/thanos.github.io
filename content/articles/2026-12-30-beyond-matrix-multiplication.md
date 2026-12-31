@@ -1,12 +1,12 @@
 ---
-title: "Beyond Matrix Multiplication: Systolic Computing for Real-Time Financial Systems"
-description: "An interactive exploration of incremental financial computation: local state, moving changes, intuitive P&L examples, and a working Elixir ex_systolic Livebook."
+title: "Beyond Matrix Multiplication: Scenario P&L with Systolic Computing"
+description: "Revalue a fixed portfolio across market scenarios, inspect a systolic pipeline, and run a verified Elixir Livebook. Clear assumptions, attribution and execution trade-offs."
 date: 2026-12-30
 tags:
   - Elixir
   - ex_systolic
   - systolic computing
-  - incremental computation
+  - scenario analysis
   - financial systems
 authors:
   - Thanos Vassilakis
@@ -17,165 +17,194 @@ draft: false
 
 <link rel="stylesheet" href="/interactive/systolic-finance/exhibits.css">
 
-<noscript>The article is readable without JavaScript. Enable it for the annotated SVG exhibits and playback controls; all companion downloads above remain available.</noscript>
+<noscript>The narrative and downloads work without JavaScript. Enable JavaScript for the annotated SVG exhibits and playback.</noscript>
 
-An interactive exploration of local state, moving changes and explainable financial computation with Elixir and ex_systolic.
+A portfolio is a snapshot. A risk calculation asks what that snapshot would be worth in many different markets.
 
-This article uses fictional books and a fictional equity, Aster. All amounts are illustrative US dollars. Browser exhibits are simulations unless explicitly labelled as recorded runtime traces. They are neither market data nor performance benchmarks.
+Suppose we freeze today's positions and prices, then apply a collection of market scenarios. Under one, equities fall together. Under another, one name rallies while another falls. We need a P&L for each book in each scenario, and a portfolio total for each scenario. The scenarios are alternative worlds, not a sequence of trades.
 
-## The problem with moving data to computation
+This is the calculation at the heart of historical-simulation market-risk analysis and many stress tests: apply risk-factor changes to current holdings and compare each resulting value with the same base valuation. Historical simulation uses observed changes, rather than the portfolio's actual historical trading P&L. [The Reserve Bank of Australia's explanation](https://www.rba.gov.au/publications/rdp/1997/9708/value-at-risk.html) makes this distinction concrete.
 
-Financial systems process a continuous stream of change: trades, prices, corrections and lifecycle events. Each can affect positions, cash, valuation and profit and loss (P&L). A batch-oriented implementation often retrieves history, rebuilds state, calculates results and writes them back. Repeating that work can become more expensive than the arithmetic itself.
+The workload has a useful regularity. Positions are reused across scenarios; each scenario requires contributions from many positions; contributions must reach the right result. That makes it a worthwhile setting for exploring systolic execution. It also gives us a clear baseline against which to judge it.
 
-What if computational elements retained the state they needed, and changes travelled through them instead? That question connects financial software to an idea usually associated with hardware: systolic computation. It is an architectural experiment, not a claim that every financial workload belongs in an array.
+## 1. What moves, and what stays put?
 
-## 1. What is a systolic system?
+A systolic array connects small processing elements, or PEs, by links. Each PE reads its inputs, computes using local state, then forwards its output. With one-tick links, a neighbour consumes that output on the next logical tick. Several stages can work on different inputs at the same time.
 
-A systolic array is a regular network of processing elements, or PEs. Each PE reads its inputs, changes its local state and forwards values to its neighbours. A shared logical rhythm governs when values become visible. An output produced by one PE during a tick is consumed by its neighbour on a later tick; the examples here use one-tick links.
-
-Matrix multiplication is the familiar example. A number travels horizontally, another vertically, and a PE multiplies the pair and adds the result to its own accumulator. Inputs must be staggered so matching pairs meet. The state stays local while values move through the array.
-
-The first exhibit multiplies two small matrices: A has rows [1, 2] and [3, 4]; B has rows [5, 6] and [7, 8]. The final result has rows [19, 22] and [43, 50]. Step through the wavefront to see each multiplication, rather than treating the grid as a decorative animation.
+For this example, a PE holds one fixed equity position and its base price. A scenario packet moves through a row of PEs. Each PE reads the shock for its instrument, computes its contribution to scenario P&L, and adds that contribution to the packet's running subtotal.
 
 <section class="systolic-exhibit exhibit" id="classic" aria-label="Interactive classic exhibit"></section>
 
-The architectural ideas are locality, regular communication and overlapping work. A software simulator makes those ideas inspectable. It does not inherit the speed or energy efficiency of dedicated hardware merely by using the same vocabulary.
+The familiar matrix-multiplication array also reuses local state and moves values between neighbours. Our packet pipeline uses the same principles, but gives the moving value a financial meaning: a subtotal for one identified scenario. A subtotal never carries over into the next scenario.
 
-## 2. A financial system as a computational graph
+A logical tick is a scheduling boundary, not a millisecond. The software simulator gives us explicit propagation and reproducible traces. It does not acquire the physical locality or efficiency of a custom hardware array simply by arranging PEs in a grid.
 
-For our fictional platform, a trade changes quantity and creates a cash obligation. A price update changes valuation without changing quantity. Valuation and cash feed economic value, whose movement from an opening baseline is our simplified P&L.
+## 2. Establish the financial contract first
 
-These dependencies form a directed graph. A price can fan out to many books, and several inputs can converge on one result. Making the graph explicit lets an engine identify affected state instead of rediscovering it through repeated queries.
+We use three fictional USD cash equities and two books. Each instrument is its own directly shocked price factor. There is no fitted factor model hidden inside the example.
+
+| Instrument | Base price | Alpha shares | Beta shares | Net shares |
+| --- | --- | --- | --- | --- |
+| Aster | $100 | 1,000 | −400 | 600 |
+| Birch | $80 | −500 | 800 | 300 |
+| Cedar | $50 | 200 | −100 | 100 |
+
+Alpha's signed equity value is $70,000; Beta's is $19,000; together they are $89,000. These are signed holdings values, not the books' complete NAVs or invested capital. We report dollar changes rather than dividing by those net values to produce returns.
+
+The calculation has these explicit assumptions:
+
+- **Frozen holdings and marks.** Every scenario starts from the same quantities and base prices. There is no trading or rebalancing between scenarios.
+- **Relative equity-price shocks.** A −5% shock takes Aster from $100 to $95. The price inputs are not yield changes or absolute dollar moves.
+- **Price-shock P&L only.** Think of one-day-sized market moves, with financing, borrow charges, dividends, fees and other carry set to zero. This is not a complete forecast of tomorrow's accounting P&L.
+- **One currency.** All instruments and results are USD. Unchanged cash cancels in the before/after comparison. FX risk is absent.
+- **Linear instruments.** Signed quantity times price is exact valuation for these holdings under the stated assumptions. There are no options or other nonlinear payoffs.
+- **Explicit precision.** The notebook uses integer cents and whole shares. Its chosen shocks produce exact cents; it rejects a sub-cent mark rather than choosing an unstated rounding convention.
 
 <section class="systolic-exhibit exhibit" id="dependency" aria-label="Interactive dependency exhibit"></section>
 
-Select a price update, a trade or a lifecycle event. Highlighted paths show the affected dependencies, not an actual runtime schedule. A graph expresses what depends on what; a systolic arrangement chooses how a suitable regular part of that work is executed. They are related ideas, not synonyms.
+The run binds a position snapshot, a base-market snapshot, a scenario set and a calculation rule. If one changes during processing, we must create another run or deliberately invalidate affected results. A clock cannot manufacture a consistent snapshot from inconsistent inputs.
 
-## 3. One price change, three books
+## 3. Scenarios are complete market states
 
-Three books hold Aster at an opening mark of $200. Alpha owns 10,000 shares, Beta is short 5,000, and Gamma owns 20,000. Their signed market values are $2,000,000, −$1,000,000 and $4,000,000. Net exposure is 25,000 shares, worth $5,000,000.
+Our five sample vectors and one stress vector are **synthetic teaching data**. They are not downloaded historical observations, calibrated probabilities or a sufficient VaR sample.
 
-When the price rises to $201, each held share gains $1 of value. Alpha gains $10,000, Beta loses $5,000 and Gamma gains $20,000. Together they gain $25,000. The short position is deliberately included: a higher price makes its signed value more negative.
+| Scenario | Aster move | Birch move | Cedar move | Role |
+| --- | --- | --- | --- | --- |
+| S01 | −5% | −3% | +2% | Synthetic sample |
+| S02 | +2% | +1% | −4% | Synthetic sample |
+| S03 | −10% | −8% | −6% | Synthetic sample |
+| S04 | +4% | −2% | +3% | Synthetic sample |
+| S05 | −2% | +5% | −1% | Synthetic sample |
+| T01 | −20% | −10% | −15% | Hypothetical stress |
+
+In a historical implementation, a vector would normally preserve the joint moves observed over one chosen historical interval. Taking Aster's worst day, Birch's worst day and Cedar's worst day independently creates a different, constructed scenario; it does not preserve the historical observation. Data adjustments, missing prices, proxy selection and the observation horizon require policy and validation.
 
 <section class="systolic-exhibit exhibit" id="valuation" aria-label="Interactive valuation exhibit"></section>
 
-For this price-only event, the existing quantity and the change in price are enough. No trade history or cost-basis calculation is needed. The exhibit reports change from the $200 opening mark, not a fresh gain on every slider movement. Moving the slider back to $200 restores zero P&L.
+Choose a scenario to see every position contribution. The portfolio total for S01 is a $3,620 loss. For S02 it is a $1,240 gain. These results are not added together: each answers a separate question about the same starting portfolio.
 
-## 4. Turn regular work into a pipeline
+T01 is deliberately kept outside the five-point sample. It is an individually specified stress test. We have assigned it no probability and do not quietly insert it into a historical loss distribution.
 
-Picture a lane for each book and instrument. A conceptual lane validates an event, updates position and cash, values the holding, then publishes P&L. While one trade is being valued, another can be updating a position. Pipeline throughput and the latency of a single event are different things.
+## 4. Lay out the computation
+
+Our array has two rows and three columns. Alpha occupies one row; Beta the other. The columns hold Aster, Birch and Cedar positions. Each row receives its own copy of a scenario packet, initially carrying a zero subtotal and the same snapshot identifier.
+
+At tick 0, Aster processes S01. At tick 1, Birch processes S01 while Aster processes S02. At tick 2, Cedar finishes S01, Birch processes S02 and Aster processes S03. Both books' S01 results are then available to an external portfolio collector.
 
 <section class="systolic-exhibit exhibit" id="pipeline" aria-label="Interactive pipeline exhibit"></section>
 
-Inject up to three trades, then advance the clock. Each token moves one stage per tick, with no same-tick leap to the next PE. The first toy trade buys 100 shares at the $201 market mark, so its immediate marked P&L is zero. Later trades deliberately use different execution prices so cash and valuation can be compared.
+The packet retains its scenario ID throughout. At a single tick, different columns usually represent different scenarios. Summing whichever values happen to be visible across the grid would therefore mix alternative worlds. Only completed book results with matching scenario and snapshot identifiers belong together.
 
-This four-stage exhibit explains overlap. The executable notebook uses a smaller, two-stage implementation: one PE owns quantity, mark and cash; its neighbour accumulates economic-value changes. Portfolio summation is a separate reduction. Neither design gives the entire firm a single global clock.
+The exhibit can withhold Beta's last-column delivery from the collector. Alpha's result is still valid, but the portfolio result remains pending. Restoring Beta allows publication. This illustrates a completeness check; it is not a claim that a clock provides durable, exactly-once delivery.
 
-## 5. Follow the money: a before-and-after story
+## 5. Follow one scenario, without the algebra
 
-Forget the algebra for a moment. Imagine a small demonstration book opening with **100 shares worth $20 each**. Its opening holding is worth **$2,000**. We track cash movements from that point, starting at zero; we are not claiming those shares were acquired for free.
+Take S01: Aster falls 5%, Birch falls 3%, and Cedar rises 2%. Start with Alpha.
 
-**First, the price rises to $21.** The same 100 shares are now worth $2,100. No shares have been bought or sold, and no cash has moved. The book is $100 better off than at the opening.
+**Aster goes from $100 to $95.** Alpha still owns 1,000 shares. Their value falls from $100,000 to $95,000: a **$5,000 loss**. The first PE sends forward a subtotal of −$5,000.
 
-**Next, buy 10 more shares for $21 each.** The holding grows to 110 shares worth $2,310. But buying them costs $210. Put the shares and the cash movement side by side: $2,310 of shares, less $210 paid, leaves $2,100 of economic value. The purchase itself has created no profit. The gain since opening is still $100.
+**Birch goes from $80 to $77.60.** Alpha is short 500 shares. The signed value changes from −$40,000 to −$38,800. The liability represented by the short has become smaller: a **$1,200 gain**. The subtotal is now −$3,800.
 
-**Finally, the market reaches $22.** All 110 shares now participate in the next $1 rise. The holding is worth $2,420; the $210 cash outflow is unchanged. Economic value is $2,210, which is **$210 above the opening baseline**. The first hundred shares gained $200 in total; the ten new shares gained $10.
+**Cedar goes from $50 to $51.** Alpha's 200 shares gain **$200**. Its completed scenario result is a **$3,600 loss**. The signed equity holding is now worth $66,400, compared with $70,000 at the base snapshot.
 
 <section class="systolic-exhibit exhibit" id="story" aria-label="Interactive story exhibit"></section>
 
-The exhibit lets you change the purchase price while keeping the market marks fixed. Buy those ten shares at $21.50 instead, and you pay $215. At the $21 mark the new shares are immediately worth $5 less than you paid; final profit at $22 becomes $205. Execution price determines cash paid. Market price determines current value. They are not interchangeable.
+Beta contributes a $2,000 gain on its Aster short, a $1,920 loss on its Birch long and a $100 loss on its Cedar short. Its net loss is $20. The collector combines Alpha's −$3,600 with Beta's −$20 to obtain **−$3,620** for S01.
 
-If a purchase and a price change arrive together, use a defined event order or a coherent before/after state. The new ten shares also participate in subsequent price changes; valuing only the old hundred would miss their $10 gain in the last step. A PE can compare its complete local state before and after each event without rebuilding history.
+Nothing was bought or sold. There is no trade cash leg and no realized/unrealized split to infer. This is a comparison of the same holdings at two sets of prices. Each position's contribution and the complete book revaluation give the same answer.
 
-Our model uses one currency and excludes fees, financing, dividends and external deposits or withdrawals. Cash is a trade obligation ledger, not proof of settlement. We report total marked economic change, not separate realized and unrealized accounting P&L. FIFO lots and retrospective corrections need more state and explicit ordering.
+## 6. From scenario P&Ls to a loss distribution
 
-## 6. Options expiry: when one event becomes many
+Scenario valuation produces a vector of P&Ls. A risk statistic is a subsequent calculation on a selected set of those results. For a loss convention, a negative P&L becomes a positive loss; a positive P&L becomes a negative loss.
 
-Now suppose a book holds ten long call contracts, each covering 100 shares, with a $100 strike. The underlying is marked at $120. In this fictional example, a confirmed full physical exercise closes ten option contracts, creates 1,000 shares and creates a $100,000 cash payment obligation.
+The five sample losses, ordered from smallest to largest, are **−$2,070, −$1,240, $50, $3,620 and $8,220**. For an explicit nearest-rank convention, an 80th-percentile illustration selects rank 4 of 5: **$3,620**. At 95%, the same convention selects the largest observation, $8,220.
 
-At expiry, assuming the option is marked at intrinsic value, the option was worth $20,000. After exercise, $120,000 of stock less the $100,000 cash obligation is still $20,000. Exercise has transformed the holding; it has not created a fresh $20,000 profit.
+<section class="systolic-exhibit exhibit" id="quantile" aria-label="Interactive quantile exhibit"></section>
 
-<section class="systolic-exhibit exhibit" id="expiry" aria-label="Interactive expiry exhibit"></section>
+This is a demonstration of ordering and quantile selection, not a usable 80% or 95% VaR estimate. Five invented observations cannot support such a risk claim. A real historical simulation needs a defined sample window, horizon, weighting and quantile convention, plus data quality checks, validation and backtesting. Historical outcomes also do not bound future losses.
 
-Choose call or put and a long or short position to inspect the signed movements. A short position uses confirmed assignment rather than a prediction. This teaching exhibit offers two explicit scenarios: all contracts are confirmed exercised/assigned, or all expire without exercise. It does not infer a clearing instruction from the closing price. Real contracts can involve partial exercise, adjusted deliverables and other settlement terms.
+The T01 stress loss is **$15,150**, reported separately. It is neither the next day after S05 nor an automatically weighted extra sample observation. Expected shortfall would require its own explicit tail convention and adequate data; we do not estimate it here.
 
-The staged playback exposes a consistency hazard. Publishing after only the option closure would show an apparent loss before the stock and cash legs arrived. Group all related effects under one lifecycle identifier and publish only a complete epoch. The preview keeps the last committed value visible until all three legs are ready. A tick or an epoch label alone is not an atomic commit protocol.
+## 7. What systolic execution actually contributes
 
-## 7. Where the work is saved
+The useful properties are concrete. Each PE retains position data across packets. Neighbour links make intermediate movement explicit. Scenario processing overlaps across stages. The fixed schedule gives us a straightforward account of when each result can appear and a trace of how it was formed.
 
-Consider one million historical trades already aggregated into 1,000 book-level positions in the affected instrument. A simple price update could revisit all one million trades, revalue the 1,000 positions, or compute one net portfolio value from a maintained total quantity.
+For six scenarios and three valuation stages, a lane runs for eight ticks including fill and drain. Its first result appears after the third computation, labelled tick 2 because ticks start at zero. Once full, it can complete one scenario per tick under the model's one-packet-per-stage assumption.
 
 <section class="systolic-exhibit exhibit" id="scale" aria-label="Interactive scale exhibit"></section>
 
-These counts describe different work and output granularity. One net calculation cannot also provide 1,000 independently reported book values. Counts omit input lookup, aggregation maintenance, fan-out, scheduling, persistence and reconciliation. The plot is a workload illustration with a logarithmic bar length, not measured speedup.
+The array still performs **36 position valuations**: two books, three instruments and six scenarios. A direct reference loop performs the same financial work. The model's tick count is not elapsed time, and executing all PEs inside a simulator costs work even when some are idle.
 
-Dependency tracking avoids unrelated data. Incremental computation avoids rebuilding unchanged state. Systolic execution organizes local work and communication. The first two benefits can exist in an ordinary event-driven engine; systolic layout must earn its place through measurements on a representative workload.
+For this particular portfolio, book-by-instrument exposures multiplied by instrument-by-scenario returns form an ordinary matrix calculation. If only portfolio totals are needed, we can first net quantities by instrument and perform 18 valuations. That exact simplification follows from linear equity valuation and the requested output granularity, not from using a systolic array. One net quantity across different instruments would be meaningless.
 
-## 8. Make each answer explainable
+A vectorized implementation, matrix library or scenario-parallel worker pool is therefore a serious baseline. The systolic form may be useful when repeated local work and bounded communication suit the workload, or when explicit scheduling and observability matter. Any speed, memory or data-movement advantage must be measured against an equally optimized alternative.
 
-A useful financial result needs a trail: which event, instrument version, price, opening snapshot and calculation rule produced it? An explicit graph gives that trail a structure, but lineage still has to be recorded.
+The packet format here carries the complete three-factor vector and an expanding list of audit contributions. That makes the explanation inspectable but incurs copying and storage overhead. Production designs might stream only required factors and send attribution to a separate sink. The BEAM implementation and its partitioned backend are software execution strategies, not evidence of hardware cache locality.
 
-Store stable event identifiers, effective and arrival times, input versions and rule versions. Record state transitions at useful boundaries and reconcile against an independent calculation. For corrections, retain enough information to reverse or replay affected state. A trace of arithmetic alone does not establish that the business inputs were complete or correct.
+## 8. Where the model stops being regular
 
-The runtime viewer below exposes each PE's inputs, outputs and before/after state. It is deliberately separate from the conceptual diagrams. Being able to replay an illustration is not the same as observing a real library execution.
+Cash equities make the financial calculation transparent. Adding options is not a matter of changing the quantity column: their prices depend on additional inputs and a valuation model. A shock may need to affect an entire volatility surface or yield curve. Large shocks can make first-order sensitivity approximations inappropriate; full revaluation and approximation error need consideration. [MSCI's risk-management guide](https://www.msci.com/resources/research/technical_documentation/RMGuide.pdf) discusses this distinction.
 
-## 9. Clocked islands in an asynchronous world
+Different pricing functions also have different costs. A single slow stage can limit a synchronous pipeline. A production design may group similar instruments, tile work, cache reusable scenario inputs or use asynchronous orchestration around smaller clocked arrays. Those are design choices to test, not benefits established by this six-PE notebook.
 
-Trade arrivals are irregular. Some instruments are quiet; others dominate the workload. Corporate actions fan out unevenly, corrections arrive late and market-data rates vary. Forcing all of that into global lockstep would introduce avoidable waiting.
+Versioned inputs, missing-factor handling, bounded queues, recovery and idempotent collection remain essential. The collector must distinguish an incomplete scenario from a legitimate zero P&L. It must not publish the same book twice after a retry, or combine a result from yesterday's snapshot with one from today's.
 
-A practical design can use asynchronous ingestion, validation and routing around small clocked computational islands. Route events by ownership, preserve required order within a lane, apply backpressure when capacity is exhausted, and publish versioned outputs at explicit completion boundaries. Unrelated islands can progress independently.
+## 9. Explain the result before accelerating it
 
-The outer graph determines what needs updating. The inner array specifies how selected regular computations advance. Failure recovery, durable checkpoints and idempotent event handling remain system responsibilities. Deterministic local arithmetic is a useful component of replay, not an end-to-end guarantee by itself.
+A useful answer to “Why did this scenario lose money?” includes the scenario definition, position and market versions, pricing rule and contribution by book and instrument. A trace should make those inputs inspectable rather than simply showing an unexplained total.
 
-## 10. Run the idea with Elixir and ex_systolic
+The notebook's position state is immutable during the run, apart from its last processed packet retained for inspection. Each packet names its book, scenario and snapshot. An independent reference calculation revalues complete holdings directly, and assertions compare those answers with the array's outputs.
 
-The companion Livebook pins **ex_systolic 0.3.0** and builds a three-row, two-column array. Each row represents Alpha, Beta or Gamma. The first PE retains quantity, mark and cash; the second accumulates changes in marked economic value. Money is represented in integer cents and quantities in whole shares.
+We also test completion checks and reject inconsistent packets. This is stronger evidence than reproducing the same formula in two drawing functions. It is still a test of the stated scenario and model, not proof that source positions or market data are correct.
 
-The ordered inputs are: mark Aster at $201; buy 100 shares for Alpha at $201.50; mark all books at $202. The first price increase produces $25,000 of portfolio P&L. Alpha's purchase costs $50 more than its current marked value. The last price increase adds $25,100 because the portfolio now holds 100 extra shares. Final P&L is **$50,050**.
+## 10. Run the array in Elixir
 
-| Book | Final quantity | P&L since opening |
-| --- | --- | --- |
-| Alpha | 10,100 | $20,050 |
-| Beta | −5,000 | −$10,000 |
-| Gamma | 20,000 | $40,000 |
-| Portfolio | 25,100 | $50,050 |
-
-The high-level wiring is compact; the notebook supplies the complete FinancialPE module, configurations, event streams, assertions and trace exporter.
+The companion Livebook pins **ex_systolic 0.3.0**. Its processing element implements `init/1` and `step/4`. Initialization installs the book, instrument, signed quantity and base price. A step consumes a scenario packet, computes a contribution, and emits the updated packet to the east.
 
 ```elixir
-array = Array.new(rows: 3, cols: 2)
-  |> Array.fill(Article.FinancialPE, configs)
+array = Array.new(rows: 2, cols: 3)
+  |> Array.fill(ScenarioArticle.PE, configs)
   |> Array.connect(:west_to_east)
   |> Array.input(:west, streams)
   |> Array.trace(true)
-result = Clock.run(array, ticks: 6)
+result = Clock.run(array, ticks: length(scenarios) + 2)
 ```
 
 <section class="systolic-exhibit exhibit" id="runtime" aria-label="Interactive runtime exhibit"></section>
 
-The embedded recorded mode comes from executing the supplied notebook's code against the published package. The browser only replays those records. Simulation mode independently reproduces the same teaching scenario in JavaScript. Imported JSON is labelled as user-supplied runtime data; its declared origin is not independently authenticated.
+Recorded mode replays an export produced by executing the supplied notebook's code with the published library. Simulation mode independently computes the same schedule in JavaScript. Imported mode identifies user-supplied runtime data; its declared origin is not authenticated. No Elixir runs inside the browser.
 
-Ticks are zero-based. After tick 0 the position PE has seen $201, but the P&L PE has not yet consumed its delta. After tick 1 the $25,000 opening price gain is visible downstream. After tick 2 the Alpha trade's $50 loss is visible. After tick 3 the last price update has drained into P&L, reaching $50,050. Ticks 4 and 5 leave those results unchanged.
+| Scenario | Alpha P&L | Beta P&L | Portfolio P&L |
+| --- | --- | --- | --- |
+| S01 | −$3,600 | −$20 | −$3,620 |
+| S02 | $1,200 | $40 | $1,240 |
+| S03 | −$7,400 | −$820 | −$8,220 |
+| S04 | $5,100 | −$3,030 | $2,070 |
+| S05 | −$4,100 | $4,050 | −$50 |
+| T01 | −$17,500 | $2,350 | −$15,150 |
 
-The notebook also runs the partitioned backend and compares final PE states and normalized traces. This checks equivalence for this scenario; it does not prove equivalence for every possible input or demonstrate a performance advantage. Version 0.3.0 also provides an incremental graph API; this article deliberately uses Array and Clock to explore the clocked model.
+Both the interpreted and partitioned backends are run from the same initial array. The notebook compares their final PE states and normalized traces, checks every book against direct revaluation, counts all 36 active valuations, and verifies the first completion at tick 2. A small run establishes correctness for this example, not a throughput benchmark.
 
-## 11. Explore, adapt and publish
+## 11. Explore the example
 
-Open **financial-systolic.livemd** in Livebook and evaluate its cells in order. The first run downloads pinned dependencies. The final code cell writes **financial-trace.json** in the notebook runtime's working directory; download that file from your runtime and load it into the article's runtime viewer to examine your own run.
+Download **financial-systolic.livemd**, open it in Livebook and evaluate the cells in order. The first run may download dependencies. The final cell writes **financial-trace.json** into the runtime's working directory. Load that export into the article's runtime viewer to examine your own run.
 
-The raw Markdown preserves the whole narrative, worked numbers and exhibit descriptions. Its exhibit markers identify where the HTML adds live diagrams. The HTML embeds its styles, scripts, reference trace and downloadable notebook and Markdown, so it works offline as a single file. The companion files are also available through the download links at the top of this article. No build step or external JavaScript library is required.
+Change a signed quantity or a scenario vector, then update the deliberately fixed expected-result assertions. Preserve the two-book, three-instrument, six-scenario layout for this viewer. Try zero shocks, a missing book result or a mismatched snapshot identifier. Predict what should happen before checking the trace.
 
-Systolic computing offers a disciplined way to ask where state lives, when a change becomes visible and how local work composes into a result. Financial computation makes those questions tangible. The interesting outcome is not simply a faster calculation, but a design whose movement of state can be inspected, tested and explained.
+The downloadable standalone HTML contains the narrative, diagrams, recorded trace and companion downloads in one offline file. The native site edition uses the site's normal layout with the same exhibits. Raw Markdown remains available for editing and reuse.
 
-## Sources and implementation notes
+Scenario P&L supplies a real computational shape: repeated valuations of a fixed snapshot under many alternative markets. Systolic execution supplies a particular way to organize those valuations. Keeping those two ideas separate makes the experiment more useful. We can inspect the financial answer, understand its movement through the array, and ask honestly whether that execution strategy earns its cost.
 
-Library details were checked against the published 0.3.0 package source. These resources describe the API and its execution model:
+## Sources and verification
 
-- [ex_systolic 0.3.0 on Hex](https://hex.pm/packages/ex_systolic/0.3.0)
-- [Library source and documentation](https://github.com/AnimaLogica/ex_systolic)
-- [ex_systolic documentation](https://ex-systolic.hexdocs.pm/)
+- [RBA: historical simulation and current holdings](https://www.rba.gov.au/publications/rdp/1997/9708/value-at-risk.html)
+- [MSCI: Risk Management, a Practical Guide](https://www.msci.com/resources/research/technical_documentation/RMGuide.pdf)
+- [Published ex_systolic 0.3.0](https://hex.pm/packages/ex_systolic/0.3.0)
+- [ex_systolic source](https://github.com/AnimaLogica/ex_systolic)
 - [Livebook](https://livebook.dev/)
 
-All financial examples and count comparisons are teaching constructions. The [verification report](/interactive/systolic-finance/VERIFY.md) states exactly what was executed and what remains outside the checks.
+All securities, quantities and scenarios here are fictional. The accompanying verification report distinguishes executed notebook code, simulated diagrams, automated checks and visual inspection. No production-risk or performance claim is made.
+
+[Verification report](/interactive/systolic-finance/VERIFY.md)
 
 <script defer src="/interactive/systolic-finance/exhibits.js"></script>

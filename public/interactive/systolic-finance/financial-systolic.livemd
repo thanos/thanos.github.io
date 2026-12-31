@@ -1,171 +1,264 @@
-# Systolic financial computation
+# Scenario P&L through a systolic array
 
-A companion to *Beyond Matrix Multiplication*, by Thanos Vassilakis.
-All books, instruments and events are fictional. This notebook runs a real
-`ex_systolic` clocked array; it is not a production accounting system.
-Requires Elixir 1.18 or later and internet access for the first dependency install.
-Values are integer US cents; quantities are signed whole shares.
+Companion to *Beyond Matrix Multiplication: Scenario P&L with Systolic Computing*,
+by Thanos Vassilakis. This notebook runs the actual ex_systolic 0.3.0 Array/Clock
+API. Its six synthetic scenarios are not historical observations or a calibrated
+risk sample. The five sample scenarios and one stress scenario remain distinct.
+
+Two books hold three USD cash equities. Quantities and base marks are frozen for
+the entire run. Shocks are relative price moves in basis points (100 bp = 1%).
+This is price-shock P&L on fixed holdings, with carry, financing, dividends,
+fees and trading during the horizon set to zero. Cash is unchanged and cancels.
+There is no option valuation, exercise, settlement or tax-lot accounting here.
+
+Requires Elixir 1.18+ and internet access on first dependency installation.
 
 ```elixir
 Mix.install([{:ex_systolic, "== 0.3.0"}, {:jason, "== 1.4.4"}])
 ```
 
-## 1. Keep state local
+## Freeze the inputs
 
-The position PE holds quantity, current mark and trade cash. Its opening cash is
-zero: this is a change-since-opening model, not lifetime investment profit.
-The adjacent P&L PE accumulates changes in marked value plus trade cash.
-A trade uses its execution price for cash and the current market mark for valuation.
-Unknown events fail explicitly. Event order is part of the input contract.
+All money is integer cents and quantities are signed whole shares. The chosen
+marks and shocks produce exact cents; unsupported sub-cent prices are rejected
+rather than silently rounded. Production valuation needs a stated precision policy.
 
 ```elixir
-defmodule Article.FinancialPE do
+data = Jason.decode!(~S|{
+  "snapshot_id": "positions-v1/marks-v1",
+  "instruments": [{"name":"Aster","base_cents":10000},{"name":"Birch","base_cents":8000},{"name":"Cedar","base_cents":5000}],
+  "books": [{"name":"Alpha","quantities":[1000,-500,200]},{"name":"Beta","quantities":[-400,800,-100]}],
+  "scenarios": [
+    {"id":"S01","kind":"sample","label":"Aster down, Cedar up","shocks_bp":[-500,-300,200]},
+    {"id":"S02","kind":"sample","label":"Aster and Birch up","shocks_bp":[200,100,-400]},
+    {"id":"S03","kind":"sample","label":"Broad decline","shocks_bp":[-1000,-800,-600]},
+    {"id":"S04","kind":"sample","label":"Mixed rally","shocks_bp":[400,-200,300]},
+    {"id":"S05","kind":"sample","label":"Birch rallies","shocks_bp":[-200,500,-100]},
+    {"id":"T01","kind":"stress","label":"Hypothetical severe decline","shocks_bp":[-2000,-1000,-1500]}
+  ]
+}|)
+```
+
+## One PE per book and instrument
+
+A packet carries the full scenario vector, its ID, a snapshot ID, its book, a
+running P&L subtotal and contributions. Each PE retains one position and its
+base mark. It appends its contribution and forwards the packet one column east.
+The subtotal belongs to this scenario only; nothing is accumulated across scenarios.
+The audit contributions list is educational overhead, not a minimal wire format.
+
+```elixir
+defmodule ScenarioArticle.PE do
   @behaviour ExSystolic.PE
-  alias ExSystolic.PE
 
   @impl true
   def init(opts) do
-    case Keyword.fetch!(opts, :role) do
-      :position ->
-        %{role: :position, quantity: Keyword.fetch!(opts, :quantity),
-          mark: Keyword.fetch!(opts, :mark), cash: 0}
-      :pnl -> %{role: :pnl, total: 0}
-    end
+    %{book: Keyword.fetch!(opts, :book), instrument: Keyword.fetch!(opts, :instrument),
+      column: Keyword.fetch!(opts, :column), quantity: Keyword.fetch!(opts, :quantity),
+      base_cents: Keyword.fetch!(opts, :base_cents),
+      snapshot_id: Keyword.fetch!(opts, :snapshot_id), last: nil}
   end
 
-  def value(s), do: s.quantity * s.mark + s.cash
+  def shocked_price(base, bp) when is_integer(base) and base > 0 and is_integer(bp) and bp >= -10_000 do
+    numerator = base * (10_000 + bp)
+    if rem(numerator, 10_000) != 0, do: raise(ArgumentError, "Sub-cent mark: define a rounding policy")
+    div(numerator, 10_000)
+  end
 
   @impl true
-  def step(%{role: :position} = s, inputs, _tick, _context) do
-    event = PE.value(Map.get(inputs, :west), nil)
-    next = case event do
-      nil -> s
-      {:mark, mark} when is_integer(mark) and mark >= 0 -> %{s | mark: mark}
-      {:trade, qty, price} when is_integer(qty) and is_integer(price) and price >= 0 ->
-        %{s | quantity: s.quantity + qty, cash: s.cash - qty * price}
-      other -> raise ArgumentError, "Unsupported financial event: #{inspect(other)}"
+  def step(state, inputs, _tick, _context) do
+    case ExSystolic.PE.value(Map.get(inputs, :west), nil) do
+      nil -> {state, %{}}
+      packet when is_map(packet) ->
+        unless packet.snapshot_id == state.snapshot_id and packet.book == state.book,
+          do: raise(ArgumentError, "Snapshot or book mismatch")
+        unless length(packet.contributions) == state.column and length(packet.shocks_bp) == 3,
+          do: raise(ArgumentError, "Invalid packet route or shock vector")
+        bp = Enum.fetch!(packet.shocks_bp, state.column)
+        mark = shocked_price(state.base_cents, bp)
+        delta = state.quantity * (mark - state.base_cents)
+        contribution = %{instrument: state.instrument, pnl_cents: delta, shocked_cents: mark}
+        next = %{packet | subtotal_cents: packet.subtotal_cents + delta,
+          contributions: packet.contributions ++ [contribution]}
+        {%{state | last: next}, %{east: next}}
+      _ -> raise ArgumentError, "Expected a scenario packet"
     end
-    outputs = if is_nil(event), do: %{}, else: %{east: {:delta, value(next) - value(s)}}
-    {next, outputs}
-  end
-
-  def step(%{role: :pnl} = s, inputs, _tick, _context) do
-    delta = case PE.value(Map.get(inputs, :west), nil) do
-      nil -> 0
-      {:delta, n} when is_integer(n) -> n
-      other -> raise ArgumentError, "Unsupported P&L input: #{inspect(other)}"
-    end
-    next = %{s | total: s.total + delta}
-    {next, %{result: next.total}}
   end
 end
 ```
 
-## 2. Three lanes, two stages
+## Build and run two independent lanes
 
-The first mark is $201, Alpha then buys 100 shares at $201.50, and the final
-mark is $202. Empty slots in the other lanes keep event timing aligned.
-Outputs written during tick 0 reach the next PE during tick 1. These are
-logical ticks, not wall-clock milliseconds. Six ticks include two idle ticks.
+Rows are books; columns are Aster, Birch and Cedar. Each row receives one fresh
+packet per tick, with the same scenario sequence. All PEs read before any outputs
+become available to their neighbours. A scenario entering at tick 0 completes its
+third valuation at tick 2. Six scenarios need eight ticks including fill/drain.
+A host-side collector consumes final-column outputs after each tick is recorded.
 
 ```elixir
 alias ExSystolic.{Array, Clock}
-books = [{"Alpha", 10_000}, {"Beta", -5_000}, {"Gamma", 20_000}]
-configs = books |> Enum.with_index() |> Enum.flat_map(fn {{_name, qty}, row} ->
-  [{{row, 0}, [role: :position, quantity: qty, mark: 20_000]},
-   {{row, 1}, [role: :pnl]}]
-end) |> Map.new()
-streams = [
-  {{0, 0}, [{:mark, 20_100}, {:trade, 100, 20_150}, {:mark, 20_200}]},
-  {{1, 0}, [{:mark, 20_100}, :empty, {:mark, 20_200}]},
-  {{2, 0}, [{:mark, 20_100}, :empty, {:mark, 20_200}]}
-]
-array = Array.new(rows: 3, cols: 2)
-  |> Array.fill(Article.FinancialPE, configs)
+books = data["books"]
+instruments = data["instruments"]
+scenarios = data["scenarios"]
+snapshot_id = data["snapshot_id"]
+configs = for {book, row} <- Enum.with_index(books),
+              {instrument, col} <- Enum.with_index(instruments), into: %{} do
+  {{row, col}, [book: book["name"], instrument: instrument["name"], column: col,
+    quantity: Enum.at(book["quantities"], col), base_cents: instrument["base_cents"],
+    snapshot_id: snapshot_id]}
+end
+streams = for {book, row} <- Enum.with_index(books) do
+  packets = for s <- scenarios do
+    %{id: s["id"], kind: s["kind"], book: book["name"], snapshot_id: snapshot_id,
+      shocks_bp: s["shocks_bp"], subtotal_cents: 0, contributions: []}
+  end
+  {{row, 0}, packets}
+end
+array = Array.new(rows: 2, cols: 3)
+  |> Array.fill(ScenarioArticle.PE, configs)
   |> Array.connect(:west_to_east)
   |> Array.input(:west, streams)
   |> Array.trace(true)
-result = Clock.run(array, ticks: 6)
-```
-
-## 3. Check values and both execution backends
-
-The expected portfolio profit is $50,050. We compare all final PE states and
-normalized trace events, not execution time. This tiny workload is no benchmark.
-
-```elixir
-position = fn run, row -> elem(Map.fetch!(run.pes, {row, 0}), 1) end
-pnl = fn run, row -> elem(Map.fetch!(run.pes, {row, 1}), 1).total end
-expected = [{10_100, 2_005_000}, {-5_000, -1_000_000}, {20_000, 4_000_000}]
-Enum.with_index(expected) |> Enum.each(fn {{qty, profit}, row} ->
-  true = position.(result, row).quantity == qty
-  true = pnl.(result, row) == profit
-  opening = Enum.at(books, row) |> elem(1) |> Kernel.*(20_000)
-  true = Article.FinancialPE.value(position.(result, row)) - opening == profit
-end)
-true = Enum.sum(for row <- 0..2, do: pnl.(result, row)) == 5_005_000
-parallel = Clock.run(array, ticks: 6, backend: :partitioned, tile_rows: 1, tile_cols: 2)
+result = Clock.run(array, ticks: length(scenarios) + 2)
+parallel = Clock.run(array, ticks: length(scenarios) + 2,
+  backend: :partitioned, tile_rows: 1, tile_cols: 3)
 true = result.pes == parallel.pes
 ordered = fn run -> Enum.sort_by(run.trace.events, &{&1.tick, &1.coord}) end
 true = ordered.(result) == ordered.(parallel)
-# No downstream PE can consume the first mark delta in tick 0.
-first_pnl = Enum.find(result.trace.events, &(&1.tick == 0 and &1.coord == {0, 1}))
-true = first_pnl.state_after.total == 0
-IO.puts("PASS: positions, cash/value reconciliation, $50,050 P&L, tick latency and backend equivalence")
-for {{name, _}, row} <- Enum.with_index(books) do
-  IO.inspect(%{book: name, state: position.(result, row), pnl_cents: pnl.(result, row)})
-end
 ```
 
-## 4. Export actual runtime evidence
+## Independent reference and complete-scenario publication
 
-This JSON is produced from the library's recorded PE events. Each frame contains
-all six state transitions, inputs and outputs. Frames describe state **after**
-the labelled zero-based tick. The article embeds a verified run and can load a
-fresh export using its file chooser. The browser does not execute Elixir.
-A file's origin label is metadata, not cryptographic proof of provenance.
+The reference explicitly revalues every position and subtracts its base value;
+it does not call the PE implementation. Final-column packets are grouped by
+scenario ID and checked for exactly one result per book, matching snapshot,
+shocks and complete contributions. A duplicate is rejected rather than summed.
+This collector validates this finite run. A production collector needs durable
+identity, retry handling, timeouts, failure recovery and completeness rules.
 
 ```elixir
-defmodule Article.Export do
-  def json_value(v) when is_tuple(v), do: v |> Tuple.to_list() |> Enum.map(&json_value/1)
-  def json_value(v) when is_list(v), do: Enum.map(v, &json_value/1)
-  def json_value(v) when is_map(v) do
-    Map.new(v, fn {k, value} -> {to_string(k), json_value(value)} end)
+defmodule ScenarioArticle.Collector do
+  def complete(packets, books, scenario, snapshot_id) do
+    expected_books = Enum.map(books, & &1["name"]) |> Enum.sort()
+    actual_books = Enum.map(packets, & &1.book) |> Enum.sort()
+    unless actual_books == expected_books, do: raise(ArgumentError, "Incomplete or duplicate book results")
+    unless Enum.all?(packets, fn p ->
+      p.id == scenario["id"] and p.kind == scenario["kind"] and
+        p.snapshot_id == snapshot_id and p.shocks_bp == scenario["shocks_bp"] and
+        length(p.contributions) == 3 and
+        Enum.sum(Enum.map(p.contributions, & &1.pnl_cents)) == p.subtotal_cents
+    end), do: raise(ArgumentError, "Inconsistent scenario result")
+    Enum.sum(Enum.map(packets, & &1.subtotal_cents))
   end
-  def json_value(v) when is_atom(v), do: Atom.to_string(v)
-  def json_value(v), do: v
 end
-frames = result.trace.events |> Enum.group_by(& &1.tick) |> Enum.sort_by(&elem(&1, 0))
+packets = for e <- ordered.(result), elem(e.coord, 1) == 2,
+  Map.has_key?(e.outputs, :east), do: %{tick: e.tick, packet: e.outputs.east}
+reference = for s <- scenarios, into: %{} do
+  totals = for book <- books do
+    base_value = Enum.zip(book["quantities"], instruments)
+      |> Enum.map(fn {q, i} -> q * i["base_cents"] end) |> Enum.sum()
+    scenario_value = Enum.zip([book["quantities"], instruments, s["shocks_bp"]])
+      |> Enum.map(fn {q, i, bp} -> div(q * i["base_cents"] * (10_000 + bp), 10_000) end)
+      |> Enum.sum()
+    {book["name"], scenario_value - base_value}
+  end
+  {s["id"], Map.new(totals)}
+end
+expected_cents = %{"S01" => -362_000, "S02" => 124_000, "S03" => -822_000,
+  "S04" => 207_000, "S05" => -5_000, "T01" => -1_515_000}
+summary = for {s, index} <- Enum.with_index(scenarios) do
+  completed = Enum.filter(packets, &(&1.packet.id == s["id"]))
+  true = Enum.all?(completed, &(&1.tick == index + 2))
+  ps = Enum.map(completed, & &1.packet)
+  total = ScenarioArticle.Collector.complete(ps, books, s, snapshot_id)
+  true = total == Map.fetch!(expected_cents, s["id"])
+  Enum.each(ps, fn p -> true = p.subtotal_cents == reference[s["id"]][p.book] end)
+  %{id: s["id"], kind: s["kind"], tick: index + 2, pnl_cents: total}
+end
+# 2 books × 3 instruments × 6 scenarios = 36 actual position valuations.
+active_events = Enum.filter(result.trace.events, &Map.has_key?(&1.outputs, :east))
+true = length(active_events) == 36
+true = Enum.min(Enum.map(packets, & &1.tick)) == 2
+true = length(packets) == 12
+IO.inspect(summary, label: "Verified scenario totals (cents)")
+```
+
+## Guard checks and a deliberately small order statistic
+
+Five synthetic sample observations are not enough to estimate a meaningful
+95% or 99% VaR. This is only a quantile-mechanics exercise. Define loss as negative
+P&L, sort ascending, and use nearest rank: ceil(confidence × sample size).
+At 80%, rank 4 of 5 gives $3,620. The hypothetical stress is excluded.
+Do not sum scenario P&Ls: scenarios are alternative worlds, not successive days.
+
+```elixir
+expect_error = fn fun ->
+  raised = try do fun.(); false rescue ArgumentError -> true end
+  true = raised
+end
+first = Enum.filter(packets, &(&1.packet.id == "S01")) |> Enum.map(& &1.packet)
+expect_error.(fn -> ScenarioArticle.Collector.complete(tl(first), books, hd(scenarios), snapshot_id) end)
+expect_error.(fn -> ScenarioArticle.Collector.complete(first ++ [hd(first)], books, hd(scenarios), snapshot_id) end)
+expect_error.(fn -> ScenarioArticle.PE.shocked_price(10001, 1) end)
+state = elem(array.pes[{0, 0}], 1)
+packet = streams |> hd() |> elem(1) |> hd()
+expect_error.(fn -> ScenarioArticle.PE.step(state, %{west: %{packet | snapshot_id: "wrong"}}, 0, %{}) end)
+expect_error.(fn -> ScenarioArticle.PE.step(state, %{west: %{packet | shocks_bp: []}}, 0, %{}) end)
+{zero_state, zero_output} = ScenarioArticle.PE.step(state, %{west: %{packet | shocks_bp: [0, 0, 0]}}, 0, %{})
+true = zero_output.east.subtotal_cents == 0
+true = zero_state.quantity == state.quantity
+losses = summary |> Enum.filter(&(&1.kind == "sample")) |> Enum.map(&(-&1.pnl_cents)) |> Enum.sort()
+true = losses == [-207_000, -124_000, 5_000, 362_000, 822_000]
+rank = div(80 * length(losses) + 99, 100)
+true = Enum.at(losses, rank - 1) == 362_000
+IO.puts("PASS: direct revaluation, expected totals, latency, 36 valuations, backend trace equivalence, guards and sample-only quantile")
+```
+
+## Export the actual execution trace
+
+The JSON records all six PEs at all eight ticks, their local states, inputs and
+outputs. It includes the frozen input set and checked scenario summary. The
+article's runtime viewer can import it locally. A declared origin is metadata,
+not independent authentication. Keep the six-scenario layout for that viewer.
+
+```elixir
+defmodule ScenarioArticle.Export do
+  def value(v) when is_tuple(v), do: v |> Tuple.to_list() |> Enum.map(&value/1)
+  def value(v) when is_list(v), do: Enum.map(v, &value/1)
+  def value(v) when is_map(v), do: Map.new(v, fn {k, x} -> {to_string(k), value(x)} end)
+  def value(nil), do: nil
+  def value(v) when is_atom(v), do: Atom.to_string(v)
+  def value(v), do: v
+end
+frames = ordered.(result) |> Enum.group_by(& &1.tick) |> Enum.sort_by(&elem(&1, 0))
   |> Enum.map(fn {tick, events} ->
-    %{tick: tick, cells: events |> Enum.sort_by(& &1.coord) |> Enum.map(fn e ->
-      %{coord: Tuple.to_list(e.coord), before: Article.Export.json_value(e.state_before),
-        after: Article.Export.json_value(e.state_after),
-        inputs: Article.Export.json_value(e.inputs), outputs: Article.Export.json_value(e.outputs)}
+    %{tick: tick, cells: Enum.map(events, fn e ->
+      %{coord: Tuple.to_list(e.coord), before: ScenarioArticle.Export.value(e.state_before),
+        after: ScenarioArticle.Export.value(e.state_after),
+        inputs: ScenarioArticle.Export.value(e.inputs), outputs: ScenarioArticle.Export.value(e.outputs)}
     end)}
   end)
-trace = %{schema: "financial-systolic/v1", origin: "ex_systolic", version: "0.3.0",
-  backend: "interpreted", currency: "USD", money_unit: "cents",
-  scenario: "fictional-three-books", frames: frames}
+trace = %{schema: "scenario-pnl/v2", origin: "ex_systolic", version: "0.3.0",
+  backend: "interpreted", money_unit: "cents", currency: "USD", data: data,
+  summary: summary, frames: frames}
 path = Path.expand("financial-trace.json")
 File.write!(path, Jason.encode!(trace, pretty: true))
 IO.puts("Actual runtime trace written to #{path}")
 ```
 
-## 5. Experiments and production boundaries
+## What the execution model contributes
 
-Change a trade price and predict its immediate marked P&L. Add an idle slot and
-observe latency. Reverse two ordered events and inspect the intermediate states.
-Keep the expected-result assertions synchronized with intentional scenario changes.
+The layout reuses each frozen position across scenario packets, forwards partial
+sums explicitly and overlaps different scenarios in different columns. It still
+performs all 36 position valuations. Fixed stage cost is an illustrative scheduling
+assumption, not a wall-clock guarantee. No runtime speedup is measured here.
 
-This teaching array does not implement persistence, duplicate suppression,
-late-event corrections, fee or financing accruals, multiple currencies, FIFO
-lots, or atomic publication of an option lifecycle bundle. Those require explicit
-domain and recovery protocols outside these two PEs. An epoch label or a clock
-tick alone does not make several economic effects transactional.
+For this linear equity portfolio, netting quantities by instrument is exact when
+only portfolio totals are needed. Book-level outputs retain book-level exposures.
+A matrix multiplication or ordinary vectorized loop is a strong baseline. Nonlinear
+instruments need suitable pricing functions, more risk factors and explicit handling
+of time/cash flows; they cannot be inserted into this arithmetic unchanged.
 
-Version 0.3.0 also offers an incremental graph API; this notebook intentionally
-uses the clocked Array/Clock interface to make systolic propagation visible.
-
-References: [published package](https://hex.pm/packages/ex_systolic/0.3.0),
-[source](https://github.com/AnimaLogica/ex_systolic),
-[Livebook](https://livebook.dev/).
+Production use additionally requires consistent snapshot construction, scenario
+provenance, missing-data policy, calibration/validation, durable collection, and
+measurement against vectorized, threaded and scenario-parallel implementations.

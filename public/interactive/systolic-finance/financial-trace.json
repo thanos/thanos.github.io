@@ -1,160 +1,413 @@
 {
+  "data": {
+    "books": [
+      {
+        "name": "Alpha",
+        "quantities": [
+          1000,
+          -500,
+          200
+        ]
+      },
+      {
+        "name": "Beta",
+        "quantities": [
+          -400,
+          800,
+          -100
+        ]
+      }
+    ],
+    "instruments": [
+      {
+        "base_cents": 10000,
+        "name": "Aster"
+      },
+      {
+        "base_cents": 8000,
+        "name": "Birch"
+      },
+      {
+        "base_cents": 5000,
+        "name": "Cedar"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "kind": "sample",
+        "label": "Aster down, Cedar up",
+        "shocks_bp": [
+          -500,
+          -300,
+          200
+        ]
+      },
+      {
+        "id": "S02",
+        "kind": "sample",
+        "label": "Aster and Birch up",
+        "shocks_bp": [
+          200,
+          100,
+          -400
+        ]
+      },
+      {
+        "id": "S03",
+        "kind": "sample",
+        "label": "Broad decline",
+        "shocks_bp": [
+          -1000,
+          -800,
+          -600
+        ]
+      },
+      {
+        "id": "S04",
+        "kind": "sample",
+        "label": "Mixed rally",
+        "shocks_bp": [
+          400,
+          -200,
+          300
+        ]
+      },
+      {
+        "id": "S05",
+        "kind": "sample",
+        "label": "Birch rallies",
+        "shocks_bp": [
+          -200,
+          500,
+          -100
+        ]
+      },
+      {
+        "id": "T01",
+        "kind": "stress",
+        "label": "Hypothetical severe decline",
+        "shocks_bp": [
+          -2000,
+          -1000,
+          -1500
+        ]
+      }
+    ],
+    "snapshot_id": "positions-v1/marks-v1"
+  },
   "version": "0.3.0",
   "origin": "ex_systolic",
   "currency": "USD",
   "backend": "interpreted",
+  "summary": [
+    {
+      "id": "S01",
+      "tick": 2,
+      "kind": "sample",
+      "pnl_cents": -362000
+    },
+    {
+      "id": "S02",
+      "tick": 3,
+      "kind": "sample",
+      "pnl_cents": 124000
+    },
+    {
+      "id": "S03",
+      "tick": 4,
+      "kind": "sample",
+      "pnl_cents": -822000
+    },
+    {
+      "id": "S04",
+      "tick": 5,
+      "kind": "sample",
+      "pnl_cents": 207000
+    },
+    {
+      "id": "S05",
+      "tick": 6,
+      "kind": "sample",
+      "pnl_cents": -5000
+    },
+    {
+      "id": "T01",
+      "tick": 7,
+      "kind": "stress",
+      "pnl_cents": -1515000
+    }
+  ],
   "frames": [
     {
       "tick": 0,
       "cells": [
         {
           "after": {
-            "cash": 0,
-            "mark": 20100,
-            "quantity": 10000,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Alpha",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -500000,
+                  "shocked_cents": 9500
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -500000
+            },
+            "quantity": 1000,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": [
-              "mark",
-              20100
-            ]
-          },
-          "outputs": {
-            "east": [
-              "delta",
-              1000000
-            ]
+            "west": {
+              "book": "Alpha",
+              "contributions": [],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 0
+            }
           },
           "coord": [
             0,
             0
           ],
+          "outputs": {
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -500000,
+                  "shocked_cents": 9500
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -500000
+            }
+          },
           "before": {
-            "cash": 0,
-            "mark": 20000,
-            "quantity": 10000,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Alpha",
+            "column": 0,
+            "instrument": "Aster",
+            "last": null,
+            "quantity": 1000,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "role": "pnl",
-            "total": 0
+            "base_cents": 8000,
+            "book": "Alpha",
+            "column": 1,
+            "instrument": "Birch",
+            "last": null,
+            "quantity": -500,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
             "west": "empty"
-          },
-          "outputs": {
-            "result": 0
           },
           "coord": [
             0,
             1
           ],
+          "outputs": {},
           "before": {
-            "role": "pnl",
-            "total": 0
+            "base_cents": 8000,
+            "book": "Alpha",
+            "column": 1,
+            "instrument": "Birch",
+            "last": null,
+            "quantity": -500,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "cash": 0,
-            "mark": 20100,
-            "quantity": -5000,
-            "role": "position"
+            "base_cents": 5000,
+            "book": "Alpha",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": null,
+            "quantity": 200,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": [
-              "mark",
-              20100
-            ]
+            "west": "empty"
           },
-          "outputs": {
-            "east": [
-              "delta",
-              -500000
-            ]
+          "coord": [
+            0,
+            2
+          ],
+          "outputs": {},
+          "before": {
+            "base_cents": 5000,
+            "book": "Alpha",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": null,
+            "quantity": 200,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        },
+        {
+          "after": {
+            "base_cents": 10000,
+            "book": "Beta",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 9500
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 200000
+            },
+            "quantity": -400,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": {
+              "book": "Beta",
+              "contributions": [],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 0
+            }
           },
           "coord": [
             1,
             0
           ],
+          "outputs": {
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 9500
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 200000
+            }
+          },
           "before": {
-            "cash": 0,
-            "mark": 20000,
-            "quantity": -5000,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Beta",
+            "column": 0,
+            "instrument": "Aster",
+            "last": null,
+            "quantity": -400,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "role": "pnl",
-            "total": 0
+            "base_cents": 8000,
+            "book": "Beta",
+            "column": 1,
+            "instrument": "Birch",
+            "last": null,
+            "quantity": 800,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
             "west": "empty"
-          },
-          "outputs": {
-            "result": 0
           },
           "coord": [
             1,
             1
           ],
+          "outputs": {},
           "before": {
-            "role": "pnl",
-            "total": 0
+            "base_cents": 8000,
+            "book": "Beta",
+            "column": 1,
+            "instrument": "Birch",
+            "last": null,
+            "quantity": 800,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "cash": 0,
-            "mark": 20100,
-            "quantity": 20000,
-            "role": "position"
-          },
-          "inputs": {
-            "west": [
-              "mark",
-              20100
-            ]
-          },
-          "outputs": {
-            "east": [
-              "delta",
-              2000000
-            ]
-          },
-          "coord": [
-            2,
-            0
-          ],
-          "before": {
-            "cash": 0,
-            "mark": 20000,
-            "quantity": 20000,
-            "role": "position"
-          }
-        },
-        {
-          "after": {
-            "role": "pnl",
-            "total": 0
+            "base_cents": 5000,
+            "book": "Beta",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": null,
+            "quantity": -100,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
             "west": "empty"
           },
-          "outputs": {
-            "result": 0
-          },
           "coord": [
-            2,
-            1
+            1,
+            2
           ],
+          "outputs": {},
           "before": {
-            "role": "pnl",
-            "total": 0
+            "base_cents": 5000,
+            "book": "Beta",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": null,
+            "quantity": -100,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         }
       ]
@@ -164,146 +417,438 @@
       "cells": [
         {
           "after": {
-            "cash": -2015000,
-            "mark": 20100,
-            "quantity": 10100,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Alpha",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 10200
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 200000
+            },
+            "quantity": 1000,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": [
-              "trade",
-              100,
-              20150
-            ]
-          },
-          "outputs": {
-            "east": [
-              "delta",
-              -5000
-            ]
+            "west": {
+              "book": "Alpha",
+              "contributions": [],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 0
+            }
           },
           "coord": [
             0,
             0
           ],
+          "outputs": {
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 10200
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 200000
+            }
+          },
           "before": {
-            "cash": 0,
-            "mark": 20100,
-            "quantity": 10000,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Alpha",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -500000,
+                  "shocked_cents": 9500
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -500000
+            },
+            "quantity": 1000,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "role": "pnl",
-            "total": 1000000
+            "base_cents": 8000,
+            "book": "Alpha",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -500000,
+                  "shocked_cents": 9500
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 120000,
+                  "shocked_cents": 7760
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -380000
+            },
+            "quantity": -500,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": [
-              "delta",
-              1000000
-            ]
-          },
-          "outputs": {
-            "result": 1000000
+            "west": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -500000,
+                  "shocked_cents": 9500
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -500000
+            }
           },
           "coord": [
             0,
             1
           ],
+          "outputs": {
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -500000,
+                  "shocked_cents": 9500
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 120000,
+                  "shocked_cents": 7760
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -380000
+            }
+          },
           "before": {
-            "role": "pnl",
-            "total": 0
+            "base_cents": 8000,
+            "book": "Alpha",
+            "column": 1,
+            "instrument": "Birch",
+            "last": null,
+            "quantity": -500,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "cash": 0,
-            "mark": 20100,
-            "quantity": -5000,
-            "role": "position"
+            "base_cents": 5000,
+            "book": "Alpha",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": null,
+            "quantity": 200,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
             "west": "empty"
           },
-          "outputs": {},
           "coord": [
-            1,
-            0
+            0,
+            2
           ],
+          "outputs": {},
           "before": {
-            "cash": 0,
-            "mark": 20100,
-            "quantity": -5000,
-            "role": "position"
+            "base_cents": 5000,
+            "book": "Alpha",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": null,
+            "quantity": 200,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "role": "pnl",
-            "total": -500000
+            "base_cents": 10000,
+            "book": "Beta",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -80000,
+                  "shocked_cents": 10200
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -80000
+            },
+            "quantity": -400,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": [
-              "delta",
-              -500000
-            ]
+            "west": {
+              "book": "Beta",
+              "contributions": [],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 0
+            }
           },
+          "coord": [
+            1,
+            0
+          ],
           "outputs": {
-            "result": -500000
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -80000,
+                  "shocked_cents": 10200
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -80000
+            }
+          },
+          "before": {
+            "base_cents": 10000,
+            "book": "Beta",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 9500
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 200000
+            },
+            "quantity": -400,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        },
+        {
+          "after": {
+            "base_cents": 8000,
+            "book": "Beta",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 9500
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -192000,
+                  "shocked_cents": 7760
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 8000
+            },
+            "quantity": 800,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 9500
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 200000
+            }
           },
           "coord": [
             1,
             1
           ],
+          "outputs": {
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 9500
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -192000,
+                  "shocked_cents": 7760
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 8000
+            }
+          },
           "before": {
-            "role": "pnl",
-            "total": 0
+            "base_cents": 8000,
+            "book": "Beta",
+            "column": 1,
+            "instrument": "Birch",
+            "last": null,
+            "quantity": 800,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "cash": 0,
-            "mark": 20100,
-            "quantity": 20000,
-            "role": "position"
+            "base_cents": 5000,
+            "book": "Beta",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": null,
+            "quantity": -100,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
             "west": "empty"
           },
+          "coord": [
+            1,
+            2
+          ],
           "outputs": {},
-          "coord": [
-            2,
-            0
-          ],
           "before": {
-            "cash": 0,
-            "mark": 20100,
-            "quantity": 20000,
-            "role": "position"
-          }
-        },
-        {
-          "after": {
-            "role": "pnl",
-            "total": 2000000
-          },
-          "inputs": {
-            "west": [
-              "delta",
-              2000000
-            ]
-          },
-          "outputs": {
-            "result": 2000000
-          },
-          "coord": [
-            2,
-            1
-          ],
-          "before": {
-            "role": "pnl",
-            "total": 0
+            "base_cents": 5000,
+            "book": "Beta",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": null,
+            "quantity": -100,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         }
       ]
@@ -313,155 +858,646 @@
       "cells": [
         {
           "after": {
-            "cash": -2015000,
-            "mark": 20200,
-            "quantity": 10100,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Alpha",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -1000000,
+                  "shocked_cents": 9000
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -1000000
+            },
+            "quantity": 1000,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": [
-              "mark",
-              20200
-            ]
-          },
-          "outputs": {
-            "east": [
-              "delta",
-              1010000
-            ]
+            "west": {
+              "book": "Alpha",
+              "contributions": [],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 0
+            }
           },
           "coord": [
             0,
             0
           ],
+          "outputs": {
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -1000000,
+                  "shocked_cents": 9000
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -1000000
+            }
+          },
           "before": {
-            "cash": -2015000,
-            "mark": 20100,
-            "quantity": 10100,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Alpha",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 10200
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 200000
+            },
+            "quantity": 1000,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "role": "pnl",
-            "total": 995000
+            "base_cents": 8000,
+            "book": "Alpha",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 10200
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -40000,
+                  "shocked_cents": 8080
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 160000
+            },
+            "quantity": -500,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": [
-              "delta",
-              -5000
-            ]
-          },
-          "outputs": {
-            "result": 995000
+            "west": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 10200
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 200000
+            }
           },
           "coord": [
             0,
             1
           ],
+          "outputs": {
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 10200
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -40000,
+                  "shocked_cents": 8080
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 160000
+            }
+          },
           "before": {
-            "role": "pnl",
-            "total": 1000000
+            "base_cents": 8000,
+            "book": "Alpha",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -500000,
+                  "shocked_cents": 9500
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 120000,
+                  "shocked_cents": 7760
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -380000
+            },
+            "quantity": -500,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "cash": 0,
-            "mark": 20200,
-            "quantity": -5000,
-            "role": "position"
+            "base_cents": 5000,
+            "book": "Alpha",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -500000,
+                  "shocked_cents": 9500
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 120000,
+                  "shocked_cents": 7760
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": 20000,
+                  "shocked_cents": 5100
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -360000
+            },
+            "quantity": 200,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": [
-              "mark",
-              20200
-            ]
+            "west": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -500000,
+                  "shocked_cents": 9500
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 120000,
+                  "shocked_cents": 7760
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -380000
+            }
           },
+          "coord": [
+            0,
+            2
+          ],
           "outputs": {
-            "east": [
-              "delta",
-              -500000
-            ]
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -500000,
+                  "shocked_cents": 9500
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 120000,
+                  "shocked_cents": 7760
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": 20000,
+                  "shocked_cents": 5100
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -360000
+            }
+          },
+          "before": {
+            "base_cents": 5000,
+            "book": "Alpha",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": null,
+            "quantity": 200,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        },
+        {
+          "after": {
+            "base_cents": 10000,
+            "book": "Beta",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 9000
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 400000
+            },
+            "quantity": -400,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": {
+              "book": "Beta",
+              "contributions": [],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 0
+            }
           },
           "coord": [
             1,
             0
           ],
+          "outputs": {
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 9000
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 400000
+            }
+          },
           "before": {
-            "cash": 0,
-            "mark": 20100,
-            "quantity": -5000,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Beta",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -80000,
+                  "shocked_cents": 10200
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -80000
+            },
+            "quantity": -400,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "role": "pnl",
-            "total": -500000
+            "base_cents": 8000,
+            "book": "Beta",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -80000,
+                  "shocked_cents": 10200
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 64000,
+                  "shocked_cents": 8080
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -16000
+            },
+            "quantity": 800,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": "empty"
-          },
-          "outputs": {
-            "result": -500000
+            "west": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -80000,
+                  "shocked_cents": 10200
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -80000
+            }
           },
           "coord": [
             1,
             1
           ],
+          "outputs": {
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -80000,
+                  "shocked_cents": 10200
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 64000,
+                  "shocked_cents": 8080
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -16000
+            }
+          },
           "before": {
-            "role": "pnl",
-            "total": -500000
+            "base_cents": 8000,
+            "book": "Beta",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 9500
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -192000,
+                  "shocked_cents": 7760
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 8000
+            },
+            "quantity": 800,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "cash": 0,
-            "mark": 20200,
-            "quantity": 20000,
-            "role": "position"
+            "base_cents": 5000,
+            "book": "Beta",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 9500
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -192000,
+                  "shocked_cents": 7760
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": -10000,
+                  "shocked_cents": 5100
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -2000
+            },
+            "quantity": -100,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": [
-              "mark",
-              20200
-            ]
-          },
-          "outputs": {
-            "east": [
-              "delta",
-              2000000
-            ]
-          },
-          "coord": [
-            2,
-            0
-          ],
-          "before": {
-            "cash": 0,
-            "mark": 20100,
-            "quantity": 20000,
-            "role": "position"
-          }
-        },
-        {
-          "after": {
-            "role": "pnl",
-            "total": 2000000
-          },
-          "inputs": {
-            "west": "empty"
-          },
-          "outputs": {
-            "result": 2000000
+            "west": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 9500
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -192000,
+                  "shocked_cents": 7760
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 8000
+            }
           },
           "coord": [
-            2,
-            1
+            1,
+            2
           ],
+          "outputs": {
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 9500
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -192000,
+                  "shocked_cents": 7760
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": -10000,
+                  "shocked_cents": 5100
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -2000
+            }
+          },
           "before": {
-            "role": "pnl",
-            "total": 2000000
+            "base_cents": 5000,
+            "book": "Beta",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": null,
+            "quantity": -100,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         }
       ]
@@ -471,137 +1507,702 @@
       "cells": [
         {
           "after": {
-            "cash": -2015000,
-            "mark": 20200,
-            "quantity": 10100,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Alpha",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 10400
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 400000
+            },
+            "quantity": 1000,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": "empty"
+            "west": {
+              "book": "Alpha",
+              "contributions": [],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 0
+            }
           },
-          "outputs": {},
           "coord": [
             0,
             0
           ],
+          "outputs": {
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 10400
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 400000
+            }
+          },
           "before": {
-            "cash": -2015000,
-            "mark": 20200,
-            "quantity": 10100,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Alpha",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -1000000,
+                  "shocked_cents": 9000
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -1000000
+            },
+            "quantity": 1000,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "role": "pnl",
-            "total": 2005000
+            "base_cents": 8000,
+            "book": "Alpha",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -1000000,
+                  "shocked_cents": 9000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 320000,
+                  "shocked_cents": 7360
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -680000
+            },
+            "quantity": -500,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": [
-              "delta",
-              1010000
-            ]
-          },
-          "outputs": {
-            "result": 2005000
+            "west": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -1000000,
+                  "shocked_cents": 9000
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -1000000
+            }
           },
           "coord": [
             0,
             1
           ],
+          "outputs": {
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -1000000,
+                  "shocked_cents": 9000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 320000,
+                  "shocked_cents": 7360
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -680000
+            }
+          },
           "before": {
-            "role": "pnl",
-            "total": 995000
+            "base_cents": 8000,
+            "book": "Alpha",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 10200
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -40000,
+                  "shocked_cents": 8080
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 160000
+            },
+            "quantity": -500,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "cash": 0,
-            "mark": 20200,
-            "quantity": -5000,
-            "role": "position"
+            "base_cents": 5000,
+            "book": "Alpha",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 10200
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -40000,
+                  "shocked_cents": 8080
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": -40000,
+                  "shocked_cents": 4800
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 120000
+            },
+            "quantity": 200,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": "empty"
+            "west": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 10200
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -40000,
+                  "shocked_cents": 8080
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 160000
+            }
           },
-          "outputs": {},
+          "coord": [
+            0,
+            2
+          ],
+          "outputs": {
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 10200
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -40000,
+                  "shocked_cents": 8080
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": -40000,
+                  "shocked_cents": 4800
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 120000
+            }
+          },
+          "before": {
+            "base_cents": 5000,
+            "book": "Alpha",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -500000,
+                  "shocked_cents": 9500
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 120000,
+                  "shocked_cents": 7760
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": 20000,
+                  "shocked_cents": 5100
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -360000
+            },
+            "quantity": 200,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        },
+        {
+          "after": {
+            "base_cents": 10000,
+            "book": "Beta",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -160000,
+                  "shocked_cents": 10400
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -160000
+            },
+            "quantity": -400,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": {
+              "book": "Beta",
+              "contributions": [],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 0
+            }
+          },
           "coord": [
             1,
             0
           ],
+          "outputs": {
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -160000,
+                  "shocked_cents": 10400
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -160000
+            }
+          },
           "before": {
-            "cash": 0,
-            "mark": 20200,
-            "quantity": -5000,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Beta",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 9000
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 400000
+            },
+            "quantity": -400,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "role": "pnl",
-            "total": -1000000
+            "base_cents": 8000,
+            "book": "Beta",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 9000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -512000,
+                  "shocked_cents": 7360
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -112000
+            },
+            "quantity": 800,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": [
-              "delta",
-              -500000
-            ]
-          },
-          "outputs": {
-            "result": -1000000
+            "west": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 9000
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 400000
+            }
           },
           "coord": [
             1,
             1
           ],
-          "before": {
-            "role": "pnl",
-            "total": -500000
-          }
-        },
-        {
-          "after": {
-            "cash": 0,
-            "mark": 20200,
-            "quantity": 20000,
-            "role": "position"
-          },
-          "inputs": {
-            "west": "empty"
-          },
-          "outputs": {},
-          "coord": [
-            2,
-            0
-          ],
-          "before": {
-            "cash": 0,
-            "mark": 20200,
-            "quantity": 20000,
-            "role": "position"
-          }
-        },
-        {
-          "after": {
-            "role": "pnl",
-            "total": 4000000
-          },
-          "inputs": {
-            "west": [
-              "delta",
-              2000000
-            ]
-          },
           "outputs": {
-            "result": 4000000
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 9000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -512000,
+                  "shocked_cents": 7360
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -112000
+            }
+          },
+          "before": {
+            "base_cents": 8000,
+            "book": "Beta",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -80000,
+                  "shocked_cents": 10200
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 64000,
+                  "shocked_cents": 8080
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -16000
+            },
+            "quantity": 800,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        },
+        {
+          "after": {
+            "base_cents": 5000,
+            "book": "Beta",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -80000,
+                  "shocked_cents": 10200
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 64000,
+                  "shocked_cents": 8080
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": 20000,
+                  "shocked_cents": 4800
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 4000
+            },
+            "quantity": -100,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -80000,
+                  "shocked_cents": 10200
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 64000,
+                  "shocked_cents": 8080
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -16000
+            }
           },
           "coord": [
-            2,
-            1
+            1,
+            2
           ],
+          "outputs": {
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -80000,
+                  "shocked_cents": 10200
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 64000,
+                  "shocked_cents": 8080
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": 20000,
+                  "shocked_cents": 4800
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 4000
+            }
+          },
           "before": {
-            "role": "pnl",
-            "total": 2000000
+            "base_cents": 5000,
+            "book": "Beta",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 9500
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -192000,
+                  "shocked_cents": 7760
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": -10000,
+                  "shocked_cents": 5100
+                }
+              ],
+              "id": "S01",
+              "kind": "sample",
+              "shocks_bp": [
+                -500,
+                -300,
+                200
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -2000
+            },
+            "quantity": -100,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         }
       ]
@@ -611,128 +2212,702 @@
       "cells": [
         {
           "after": {
-            "cash": -2015000,
-            "mark": 20200,
-            "quantity": 10100,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Alpha",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 9800
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -200000
+            },
+            "quantity": 1000,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": "empty"
+            "west": {
+              "book": "Alpha",
+              "contributions": [],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 0
+            }
           },
-          "outputs": {},
           "coord": [
             0,
             0
           ],
+          "outputs": {
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 9800
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -200000
+            }
+          },
           "before": {
-            "cash": -2015000,
-            "mark": 20200,
-            "quantity": 10100,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Alpha",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 10400
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 400000
+            },
+            "quantity": 1000,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "role": "pnl",
-            "total": 2005000
+            "base_cents": 8000,
+            "book": "Alpha",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 10400
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 7840
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 480000
+            },
+            "quantity": -500,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": "empty"
-          },
-          "outputs": {
-            "result": 2005000
+            "west": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 10400
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 400000
+            }
           },
           "coord": [
             0,
             1
           ],
+          "outputs": {
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 10400
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 7840
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 480000
+            }
+          },
           "before": {
-            "role": "pnl",
-            "total": 2005000
+            "base_cents": 8000,
+            "book": "Alpha",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -1000000,
+                  "shocked_cents": 9000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 320000,
+                  "shocked_cents": 7360
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -680000
+            },
+            "quantity": -500,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "cash": 0,
-            "mark": 20200,
-            "quantity": -5000,
-            "role": "position"
+            "base_cents": 5000,
+            "book": "Alpha",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -1000000,
+                  "shocked_cents": 9000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 320000,
+                  "shocked_cents": 7360
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": -60000,
+                  "shocked_cents": 4700
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -740000
+            },
+            "quantity": 200,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": "empty"
+            "west": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -1000000,
+                  "shocked_cents": 9000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 320000,
+                  "shocked_cents": 7360
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -680000
+            }
           },
-          "outputs": {},
+          "coord": [
+            0,
+            2
+          ],
+          "outputs": {
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -1000000,
+                  "shocked_cents": 9000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 320000,
+                  "shocked_cents": 7360
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": -60000,
+                  "shocked_cents": 4700
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -740000
+            }
+          },
+          "before": {
+            "base_cents": 5000,
+            "book": "Alpha",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 200000,
+                  "shocked_cents": 10200
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -40000,
+                  "shocked_cents": 8080
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": -40000,
+                  "shocked_cents": 4800
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 120000
+            },
+            "quantity": 200,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        },
+        {
+          "after": {
+            "base_cents": 10000,
+            "book": "Beta",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 9800
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 80000
+            },
+            "quantity": -400,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": {
+              "book": "Beta",
+              "contributions": [],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 0
+            }
+          },
           "coord": [
             1,
             0
           ],
+          "outputs": {
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 9800
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 80000
+            }
+          },
           "before": {
-            "cash": 0,
-            "mark": 20200,
-            "quantity": -5000,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Beta",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -160000,
+                  "shocked_cents": 10400
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -160000
+            },
+            "quantity": -400,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "role": "pnl",
-            "total": -1000000
+            "base_cents": 8000,
+            "book": "Beta",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -160000,
+                  "shocked_cents": 10400
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -128000,
+                  "shocked_cents": 7840
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -288000
+            },
+            "quantity": 800,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": "empty"
-          },
-          "outputs": {
-            "result": -1000000
+            "west": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -160000,
+                  "shocked_cents": 10400
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -160000
+            }
           },
           "coord": [
             1,
             1
           ],
-          "before": {
-            "role": "pnl",
-            "total": -1000000
-          }
-        },
-        {
-          "after": {
-            "cash": 0,
-            "mark": 20200,
-            "quantity": 20000,
-            "role": "position"
-          },
-          "inputs": {
-            "west": "empty"
-          },
-          "outputs": {},
-          "coord": [
-            2,
-            0
-          ],
-          "before": {
-            "cash": 0,
-            "mark": 20200,
-            "quantity": 20000,
-            "role": "position"
-          }
-        },
-        {
-          "after": {
-            "role": "pnl",
-            "total": 4000000
-          },
-          "inputs": {
-            "west": "empty"
-          },
           "outputs": {
-            "result": 4000000
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -160000,
+                  "shocked_cents": 10400
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -128000,
+                  "shocked_cents": 7840
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -288000
+            }
+          },
+          "before": {
+            "base_cents": 8000,
+            "book": "Beta",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 9000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -512000,
+                  "shocked_cents": 7360
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -112000
+            },
+            "quantity": 800,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        },
+        {
+          "after": {
+            "base_cents": 5000,
+            "book": "Beta",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 9000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -512000,
+                  "shocked_cents": 7360
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": 30000,
+                  "shocked_cents": 4700
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -82000
+            },
+            "quantity": -100,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 9000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -512000,
+                  "shocked_cents": 7360
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -112000
+            }
           },
           "coord": [
-            2,
-            1
+            1,
+            2
           ],
+          "outputs": {
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 9000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -512000,
+                  "shocked_cents": 7360
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": 30000,
+                  "shocked_cents": 4700
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -82000
+            }
+          },
           "before": {
-            "role": "pnl",
-            "total": 4000000
+            "base_cents": 5000,
+            "book": "Beta",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -80000,
+                  "shocked_cents": 10200
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 64000,
+                  "shocked_cents": 8080
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": 20000,
+                  "shocked_cents": 4800
+                }
+              ],
+              "id": "S02",
+              "kind": "sample",
+              "shocks_bp": [
+                200,
+                100,
+                -400
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 4000
+            },
+            "quantity": -100,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         }
       ]
@@ -742,134 +2917,1903 @@
       "cells": [
         {
           "after": {
-            "cash": -2015000,
-            "mark": 20200,
-            "quantity": 10100,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Alpha",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -2000000,
+                  "shocked_cents": 8000
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -2000000
+            },
+            "quantity": 1000,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": "empty"
+            "west": {
+              "book": "Alpha",
+              "contributions": [],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 0
+            }
           },
-          "outputs": {},
           "coord": [
             0,
             0
           ],
+          "outputs": {
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -2000000,
+                  "shocked_cents": 8000
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -2000000
+            }
+          },
           "before": {
-            "cash": -2015000,
-            "mark": 20200,
-            "quantity": 10100,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Alpha",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 9800
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -200000
+            },
+            "quantity": 1000,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "role": "pnl",
-            "total": 2005000
+            "base_cents": 8000,
+            "book": "Alpha",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 9800
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 8400
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -400000
+            },
+            "quantity": -500,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": "empty"
-          },
-          "outputs": {
-            "result": 2005000
+            "west": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 9800
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -200000
+            }
           },
           "coord": [
             0,
             1
           ],
+          "outputs": {
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 9800
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 8400
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -400000
+            }
+          },
           "before": {
-            "role": "pnl",
-            "total": 2005000
+            "base_cents": 8000,
+            "book": "Alpha",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 10400
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 7840
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 480000
+            },
+            "quantity": -500,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "cash": 0,
-            "mark": 20200,
-            "quantity": -5000,
-            "role": "position"
+            "base_cents": 5000,
+            "book": "Alpha",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 10400
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 7840
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": 30000,
+                  "shocked_cents": 5150
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 510000
+            },
+            "quantity": 200,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": "empty"
+            "west": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 10400
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 7840
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 480000
+            }
           },
-          "outputs": {},
+          "coord": [
+            0,
+            2
+          ],
+          "outputs": {
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 10400
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 7840
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": 30000,
+                  "shocked_cents": 5150
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 510000
+            }
+          },
+          "before": {
+            "base_cents": 5000,
+            "book": "Alpha",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -1000000,
+                  "shocked_cents": 9000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 320000,
+                  "shocked_cents": 7360
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": -60000,
+                  "shocked_cents": 4700
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -740000
+            },
+            "quantity": 200,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        },
+        {
+          "after": {
+            "base_cents": 10000,
+            "book": "Beta",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 800000,
+                  "shocked_cents": 8000
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 800000
+            },
+            "quantity": -400,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": {
+              "book": "Beta",
+              "contributions": [],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 0
+            }
+          },
           "coord": [
             1,
             0
           ],
+          "outputs": {
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 800000,
+                  "shocked_cents": 8000
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 800000
+            }
+          },
           "before": {
-            "cash": 0,
-            "mark": 20200,
-            "quantity": -5000,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Beta",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 9800
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 80000
+            },
+            "quantity": -400,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "role": "pnl",
-            "total": -1000000
+            "base_cents": 8000,
+            "book": "Beta",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 9800
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 320000,
+                  "shocked_cents": 8400
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 400000
+            },
+            "quantity": 800,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
-            "west": "empty"
-          },
-          "outputs": {
-            "result": -1000000
+            "west": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 9800
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 80000
+            }
           },
           "coord": [
             1,
             1
           ],
+          "outputs": {
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 9800
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 320000,
+                  "shocked_cents": 8400
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 400000
+            }
+          },
           "before": {
-            "role": "pnl",
-            "total": -1000000
+            "base_cents": 8000,
+            "book": "Beta",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -160000,
+                  "shocked_cents": 10400
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -128000,
+                  "shocked_cents": 7840
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -288000
+            },
+            "quantity": 800,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "cash": 0,
-            "mark": 20200,
-            "quantity": 20000,
-            "role": "position"
+            "base_cents": 5000,
+            "book": "Beta",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -160000,
+                  "shocked_cents": 10400
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -128000,
+                  "shocked_cents": 7840
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": -15000,
+                  "shocked_cents": 5150
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -303000
+            },
+            "quantity": -100,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -160000,
+                  "shocked_cents": 10400
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -128000,
+                  "shocked_cents": 7840
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -288000
+            }
+          },
+          "coord": [
+            1,
+            2
+          ],
+          "outputs": {
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -160000,
+                  "shocked_cents": 10400
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -128000,
+                  "shocked_cents": 7840
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": -15000,
+                  "shocked_cents": 5150
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -303000
+            }
+          },
+          "before": {
+            "base_cents": 5000,
+            "book": "Beta",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 9000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -512000,
+                  "shocked_cents": 7360
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": 30000,
+                  "shocked_cents": 4700
+                }
+              ],
+              "id": "S03",
+              "kind": "sample",
+              "shocks_bp": [
+                -1000,
+                -800,
+                -600
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -82000
+            },
+            "quantity": -100,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        }
+      ]
+    },
+    {
+      "tick": 6,
+      "cells": [
+        {
+          "after": {
+            "base_cents": 10000,
+            "book": "Alpha",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -2000000,
+                  "shocked_cents": 8000
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -2000000
+            },
+            "quantity": 1000,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
             "west": "empty"
           },
-          "outputs": {},
           "coord": [
-            2,
+            0,
             0
           ],
+          "outputs": {},
           "before": {
-            "cash": 0,
-            "mark": 20200,
-            "quantity": 20000,
-            "role": "position"
+            "base_cents": 10000,
+            "book": "Alpha",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -2000000,
+                  "shocked_cents": 8000
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -2000000
+            },
+            "quantity": 1000,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         },
         {
           "after": {
-            "role": "pnl",
-            "total": 4000000
+            "base_cents": 8000,
+            "book": "Alpha",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -2000000,
+                  "shocked_cents": 8000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 7200
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -1600000
+            },
+            "quantity": -500,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -2000000,
+                  "shocked_cents": 8000
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -2000000
+            }
+          },
+          "coord": [
+            0,
+            1
+          ],
+          "outputs": {
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -2000000,
+                  "shocked_cents": 8000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 7200
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -1600000
+            }
+          },
+          "before": {
+            "base_cents": 8000,
+            "book": "Alpha",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 9800
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 8400
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -400000
+            },
+            "quantity": -500,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        },
+        {
+          "after": {
+            "base_cents": 5000,
+            "book": "Alpha",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 9800
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 8400
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": -10000,
+                  "shocked_cents": 4950
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -410000
+            },
+            "quantity": 200,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 9800
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 8400
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -400000
+            }
+          },
+          "coord": [
+            0,
+            2
+          ],
+          "outputs": {
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 9800
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 8400
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": -10000,
+                  "shocked_cents": 4950
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -410000
+            }
+          },
+          "before": {
+            "base_cents": 5000,
+            "book": "Alpha",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 10400
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 7840
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": 30000,
+                  "shocked_cents": 5150
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 510000
+            },
+            "quantity": 200,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        },
+        {
+          "after": {
+            "base_cents": 10000,
+            "book": "Beta",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 800000,
+                  "shocked_cents": 8000
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 800000
+            },
+            "quantity": -400,
+            "snapshot_id": "positions-v1/marks-v1"
           },
           "inputs": {
             "west": "empty"
           },
-          "outputs": {
-            "result": 4000000
+          "coord": [
+            1,
+            0
+          ],
+          "outputs": {},
+          "before": {
+            "base_cents": 10000,
+            "book": "Beta",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 800000,
+                  "shocked_cents": 8000
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 800000
+            },
+            "quantity": -400,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        },
+        {
+          "after": {
+            "base_cents": 8000,
+            "book": "Beta",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 800000,
+                  "shocked_cents": 8000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -640000,
+                  "shocked_cents": 7200
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 160000
+            },
+            "quantity": 800,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 800000,
+                  "shocked_cents": 8000
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 800000
+            }
           },
           "coord": [
-            2,
+            1,
             1
           ],
+          "outputs": {
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 800000,
+                  "shocked_cents": 8000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -640000,
+                  "shocked_cents": 7200
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 160000
+            }
+          },
           "before": {
-            "role": "pnl",
-            "total": 4000000
+            "base_cents": 8000,
+            "book": "Beta",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 9800
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 320000,
+                  "shocked_cents": 8400
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 400000
+            },
+            "quantity": 800,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        },
+        {
+          "after": {
+            "base_cents": 5000,
+            "book": "Beta",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 9800
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 320000,
+                  "shocked_cents": 8400
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": 5000,
+                  "shocked_cents": 4950
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 405000
+            },
+            "quantity": -100,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 9800
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 320000,
+                  "shocked_cents": 8400
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 400000
+            }
+          },
+          "coord": [
+            1,
+            2
+          ],
+          "outputs": {
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 9800
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 320000,
+                  "shocked_cents": 8400
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": 5000,
+                  "shocked_cents": 4950
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 405000
+            }
+          },
+          "before": {
+            "base_cents": 5000,
+            "book": "Beta",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -160000,
+                  "shocked_cents": 10400
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -128000,
+                  "shocked_cents": 7840
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": -15000,
+                  "shocked_cents": 5150
+                }
+              ],
+              "id": "S04",
+              "kind": "sample",
+              "shocks_bp": [
+                400,
+                -200,
+                300
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -303000
+            },
+            "quantity": -100,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        }
+      ]
+    },
+    {
+      "tick": 7,
+      "cells": [
+        {
+          "after": {
+            "base_cents": 10000,
+            "book": "Alpha",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -2000000,
+                  "shocked_cents": 8000
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -2000000
+            },
+            "quantity": 1000,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "coord": [
+            0,
+            0
+          ],
+          "outputs": {},
+          "before": {
+            "base_cents": 10000,
+            "book": "Alpha",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -2000000,
+                  "shocked_cents": 8000
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -2000000
+            },
+            "quantity": 1000,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        },
+        {
+          "after": {
+            "base_cents": 8000,
+            "book": "Alpha",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -2000000,
+                  "shocked_cents": 8000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 7200
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -1600000
+            },
+            "quantity": -500,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "coord": [
+            0,
+            1
+          ],
+          "outputs": {},
+          "before": {
+            "base_cents": 8000,
+            "book": "Alpha",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -2000000,
+                  "shocked_cents": 8000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 7200
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -1600000
+            },
+            "quantity": -500,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        },
+        {
+          "after": {
+            "base_cents": 5000,
+            "book": "Alpha",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -2000000,
+                  "shocked_cents": 8000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 7200
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": -150000,
+                  "shocked_cents": 4250
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -1750000
+            },
+            "quantity": 200,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -2000000,
+                  "shocked_cents": 8000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 7200
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -1600000
+            }
+          },
+          "coord": [
+            0,
+            2
+          ],
+          "outputs": {
+            "east": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -2000000,
+                  "shocked_cents": 8000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 400000,
+                  "shocked_cents": 7200
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": -150000,
+                  "shocked_cents": 4250
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -1750000
+            }
+          },
+          "before": {
+            "base_cents": 5000,
+            "book": "Alpha",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Alpha",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 9800
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -200000,
+                  "shocked_cents": 8400
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": -10000,
+                  "shocked_cents": 4950
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": -410000
+            },
+            "quantity": 200,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        },
+        {
+          "after": {
+            "base_cents": 10000,
+            "book": "Beta",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 800000,
+                  "shocked_cents": 8000
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 800000
+            },
+            "quantity": -400,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "coord": [
+            1,
+            0
+          ],
+          "outputs": {},
+          "before": {
+            "base_cents": 10000,
+            "book": "Beta",
+            "column": 0,
+            "instrument": "Aster",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 800000,
+                  "shocked_cents": 8000
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 800000
+            },
+            "quantity": -400,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        },
+        {
+          "after": {
+            "base_cents": 8000,
+            "book": "Beta",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 800000,
+                  "shocked_cents": 8000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -640000,
+                  "shocked_cents": 7200
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 160000
+            },
+            "quantity": 800,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": "empty"
+          },
+          "coord": [
+            1,
+            1
+          ],
+          "outputs": {},
+          "before": {
+            "base_cents": 8000,
+            "book": "Beta",
+            "column": 1,
+            "instrument": "Birch",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 800000,
+                  "shocked_cents": 8000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -640000,
+                  "shocked_cents": 7200
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 160000
+            },
+            "quantity": 800,
+            "snapshot_id": "positions-v1/marks-v1"
+          }
+        },
+        {
+          "after": {
+            "base_cents": 5000,
+            "book": "Beta",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 800000,
+                  "shocked_cents": 8000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -640000,
+                  "shocked_cents": 7200
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": 75000,
+                  "shocked_cents": 4250
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 235000
+            },
+            "quantity": -100,
+            "snapshot_id": "positions-v1/marks-v1"
+          },
+          "inputs": {
+            "west": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 800000,
+                  "shocked_cents": 8000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -640000,
+                  "shocked_cents": 7200
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 160000
+            }
+          },
+          "coord": [
+            1,
+            2
+          ],
+          "outputs": {
+            "east": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 800000,
+                  "shocked_cents": 8000
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": -640000,
+                  "shocked_cents": 7200
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": 75000,
+                  "shocked_cents": 4250
+                }
+              ],
+              "id": "T01",
+              "kind": "stress",
+              "shocks_bp": [
+                -2000,
+                -1000,
+                -1500
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 235000
+            }
+          },
+          "before": {
+            "base_cents": 5000,
+            "book": "Beta",
+            "column": 2,
+            "instrument": "Cedar",
+            "last": {
+              "book": "Beta",
+              "contributions": [
+                {
+                  "instrument": "Aster",
+                  "pnl_cents": 80000,
+                  "shocked_cents": 9800
+                },
+                {
+                  "instrument": "Birch",
+                  "pnl_cents": 320000,
+                  "shocked_cents": 8400
+                },
+                {
+                  "instrument": "Cedar",
+                  "pnl_cents": 5000,
+                  "shocked_cents": 4950
+                }
+              ],
+              "id": "S05",
+              "kind": "sample",
+              "shocks_bp": [
+                -200,
+                500,
+                -100
+              ],
+              "snapshot_id": "positions-v1/marks-v1",
+              "subtotal_cents": 405000
+            },
+            "quantity": -100,
+            "snapshot_id": "positions-v1/marks-v1"
           }
         }
       ]
     }
   ],
-  "schema": "financial-systolic/v1",
-  "money_unit": "cents",
-  "scenario": "fictional-three-books"
+  "schema": "scenario-pnl/v2",
+  "money_unit": "cents"
 }
